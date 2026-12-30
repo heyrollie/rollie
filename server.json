@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.heyrollie/rollie",
   "title": "Rollie: AI Trading Portfolio",
-  "description": "Position sizing and paper trading for your Hyperliquid trade ideas. You confirm every live change.",
+  "description": "Turn your trade ideas into one sized portfolio on Hyperliquid. Position sizing and paper trading.",
   "repository": {
     "url": "https://github.com/heyrollie/rollie",
     "source": "github"
