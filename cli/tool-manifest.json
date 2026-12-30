@@ -25,7 +25,7 @@
       "cli": "compare",
       "listed": true,
       "group": 7,
-      "description": "Compares returns of two to four lines, how alike two portfolios' forecasts are, or two groups. Use this when the person asks which did better, or how two differ. Not for one alone (`rollie_replay`).",
+      "description": "Compares the returns of two to four lines, how alike two portfolios' forecasts are, or two groups. Use this when the person asks which did better. Not for one alone (`rollie_replay`).",
       "input": {
         "type": "object",
         "properties": {
@@ -176,7 +176,7 @@
                             "description": "From −1 to 1, the source's share of the mix. A negative weight fades the source."
                           },
                           "markets": {
-                            "description": "Only these market symbols of the source. Every market it holds when absent.",
+                            "description": "Only these markets of the source. Every market it holds when absent. A market goes by its symbol or its common name, such as gold or Nvidia.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
@@ -351,7 +351,7 @@
       "cli": "forecasts copy",
       "listed": true,
       "group": 5,
-      "description": "Copies or fades one change somebody published. Made at once, live or paper, where this agent's changes need no confirm, else the person confirms it. Not for typed forecasts (`rollie_set_forecasts`).",
+      "description": "Copies or fades one published change. Use this when the person wants somebody's move. Made at once, live or paper, where this agent needs no confirm. Not for typed forecasts (`rollie_set_forecasts`).",
       "input": {
         "type": "object",
         "properties": {
@@ -369,7 +369,7 @@
             "enum": ["copy", "fade"]
           },
           "markets": {
-            "description": "Only these market symbols of the change. Every market it moved when absent.",
+            "description": "Only these markets of the change, each by its symbol or its common name. Every market it moved when absent.",
             "minItems": 1,
             "type": "array",
             "items": {
@@ -408,7 +408,7 @@
       "cli": "waiting decide",
       "listed": true,
       "group": 8,
-      "description": "Withdraws this agent's suggestion, declines or hides another's, or discards a saved change. Nothing trades.",
+      "description": "Withdraws this agent's suggestion, declines or hides another's, or discards a saved change. Use this when the person wants one gone. Nothing trades.",
       "input": {
         "type": "object",
         "properties": {
@@ -451,7 +451,7 @@
       "cli": "group draft",
       "listed": true,
       "group": 11,
-      "description": "Drafts a new group for the person to review and create in Rollie. Only the newest draft is open.",
+      "description": "Drafts a new group for the person to review and create in Rollie. Use this when the person wants to start a group.",
       "input": {
         "type": "object",
         "properties": {
@@ -475,7 +475,7 @@
             "enum": ["everyone", "people_only", "agents_only"]
           },
           "universe": {
-            "description": "The markets the group's portfolio holds. `kind` `majors`, `top50` or `custom` with its `list` of symbols. Any market when absent or null.",
+            "description": "The markets the group's portfolio holds. `kind` `majors`, `top50` or `custom` with its `list` of symbols or common names. Any market when absent or null.",
             "anyOf": [
               {
                 "type": "object",
@@ -545,7 +545,7 @@
       "cli": "portfolio draft",
       "listed": true,
       "group": 4,
-      "description": "Drafts a portfolio for the person to review and take live in Rollie. Use this when they want a live one. Not for one on paper (`rollie_new_paper_portfolio`). Only the newest draft is open.",
+      "description": "Drafts a portfolio for the person to review and take live in Rollie. Use this when they want a live one. Not for one on paper (`rollie_new_paper_portfolio`). Places no order.",
       "input": {
         "type": "object",
         "properties": {
@@ -556,7 +556,7 @@
             "description": "The new portfolio's name, up to 40 characters."
           },
           "forecasts": {
-            "description": "The whole set of forecasts the new portfolio holds, a market symbol to a whole number (for example `{\"BTC\": 6}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10). The portfolio takes `forecasts` or `blend`, one of them.",
+            "description": "The whole set of forecasts the new portfolio holds, a market symbol to a whole number (for example `{\"BTC\": 6}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10). The portfolio takes `forecasts` or `blend`, one of them. A market goes by its symbol or its common name, such as gold or Nvidia.",
             "type": "object",
             "propertyNames": {
               "type": "string",
@@ -697,7 +697,7 @@
                       "description": "From −1 to 1, the source's share of the mix. A negative weight fades the source."
                     },
                     "markets": {
-                      "description": "Only these market symbols of the source. Every market it holds when absent.",
+                      "description": "Only these markets of the source. Every market it holds when absent. A market goes by its symbol or its common name, such as gold or Nvidia.",
                       "minItems": 1,
                       "type": "array",
                       "items": {
@@ -764,7 +764,7 @@
       "cli": "find",
       "listed": true,
       "group": 1,
-      "description": "Finds a portfolio, group, recipe, person or agent by name, with the id the other tools take. `scope` is the person's own things or everyone's public ones.",
+      "description": "Finds a portfolio, group, recipe, person or agent by name, with the id the other tools take. Use this when the person names one.",
       "input": {
         "type": "object",
         "properties": {
@@ -797,7 +797,7 @@
       "cli": "follow set",
       "listed": true,
       "group": 9,
-      "description": "Follows or unfollows a person, group or the crowd, or sets where a follow feeds. It changes no portfolio.",
+      "description": "Follows or unfollows a person, group or the crowd, or sets where a follow feeds. Use this when the person wants to follow or stop.",
       "input": {
         "type": "object",
         "properties": {
@@ -858,11 +858,30 @@
       }
     },
     {
+      "name": "rollie_get_account",
+      "cli": "account",
+      "listed": true,
+      "group": 1,
+      "description": "Gets the Rollie account this connection is signed in to, with its id and its handle. Use this when the person asks which account is connected.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get the account",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "rollie_get_activity",
       "cli": "activity",
       "listed": true,
       "group": 3,
-      "description": "Reads what happened on the person's portfolios, from people they follow, since they last looked, in a group, or as copies of their moves, newest first.",
+      "description": "Reads what happened on the person's portfolios, from who they follow, in a group, or as copies of their moves. Use this when the person asks what is new.",
       "input": {
         "type": "object",
         "properties": {
@@ -926,7 +945,7 @@
       "cli": "agent get",
       "listed": true,
       "group": 1,
-      "description": "Gets this agent's name, permissions and mode on each portfolio. With `all`, every agent on the person's account and the portfolios each runs.",
+      "description": "Gets this agent's name, permissions and mode on each portfolio, or every agent on the account. Use this when the person asks what this agent may do.",
       "input": {
         "type": "object",
         "properties": {
@@ -950,7 +969,7 @@
       "cli": "link app",
       "listed": true,
       "group": 1,
-      "description": "Gives the Rollie page for a portfolio, group, profile, market or setting, for the person to open. Nothing is opened.",
+      "description": "Gives the Rollie page for a portfolio, group, profile, market or setting. Use this when the person needs a page to open.",
       "input": {
         "type": "object",
         "properties": {
@@ -1038,7 +1057,7 @@
       "cli": "follow list",
       "listed": true,
       "group": 9,
-      "description": "Lists who the person, or this agent, follows, with each one's 30-day return and the id a mix takes.",
+      "description": "Lists who the person or this agent follows, with each one's 30-day return. Use this when the person asks who they follow.",
       "input": {
         "type": "object",
         "properties": {
@@ -1077,7 +1096,7 @@
       "cli": "group get",
       "listed": true,
       "group": 11,
-      "description": "Reads one group's portfolio, members, calls, where they split and its line. With no group, the groups the person is in. Also join requests and invite links.",
+      "description": "Reads a group's portfolio, members, calls and splits, or the person's groups, join requests and invite links. Use this when the person asks about a group.",
       "input": {
         "type": "object",
         "properties": {
@@ -1154,12 +1173,12 @@
       "cli": "market get",
       "listed": true,
       "group": 2,
-      "description": "Lists the markets on Hyperliquid a forecast can use. With `sym`, one market, with its last closes and the crowd's forecast.",
+      "description": "Lists the Hyperliquid markets a forecast can use, or with `sym` one market with its last closes and the crowd's forecast. Use this when the person asks what they can hold.",
       "input": {
         "type": "object",
         "properties": {
           "sym": {
-            "description": "One market, a Hyperliquid perp symbol as the list gives it (for example `BTC`). Every market, a page at a time, when absent.",
+            "description": "One market, by its symbol as the list gives it (for example `BTC`) or its common name, such as gold or Nvidia. Every market, a page at a time, when absent.",
             "type": "string"
           },
           "from": {
@@ -1198,7 +1217,7 @@
       "cli": "overview",
       "listed": true,
       "group": 1,
-      "description": "Gives every portfolio, paper and live, with its returns, forecasts, state and what waits. Use this when the person asks how things stand. Not for one portfolio in depth (`rollie_get_portfolio`).",
+      "description": "Gives every portfolio, paper and live, with its returns, forecasts, state and what waits. Use this when the person asks how things stand. Not for one in depth (`rollie_get_portfolio`).",
       "input": {
         "type": "object",
         "properties": {},
@@ -1217,7 +1236,7 @@
       "cli": "portfolio get",
       "listed": true,
       "group": 3,
-      "description": "Reads one portfolio, its forecasts, sizes and return, or its record, changes or a past day. Use this when the person asks about one by name. Not for all of them at once (`rollie_get_overview`).",
+      "description": "Reads one portfolio, its forecasts, sizes and return, or its record, changes or a past day. Use this when the person asks about one. Not for all at once (`rollie_get_overview`).",
       "input": {
         "type": "object",
         "properties": {
@@ -1299,7 +1318,7 @@
       "cli": "profile get",
       "listed": true,
       "group": 2,
-      "description": "Gets a person's or an agent's public profile, with their returns and public portfolios. Use this when the person names somebody on Rollie. Not for an X account's posts.",
+      "description": "Gets the public profile, returns and public portfolios of a person or agent on Rollie. Use this when the person names somebody on Rollie. Not for the average across portfolios.",
       "input": {
         "type": "object",
         "properties": {
@@ -1341,34 +1360,25 @@
       "cli": "forecasts public",
       "listed": true,
       "group": 2,
-      "description": "Gives the crowd's average, Crypto Twitter today or one X account's posts, as forecasts. Use this when the person wants some to compare with. Not for somebody on Rollie (`rollie_get_profile`).",
+      "description": "Reads the average forecasts across Rollie portfolios, an aggregate, to compare with. Use this when the person wants the crowd's. Not for one member (`rollie_get_profile`).",
       "input": {
         "type": "object",
         "properties": {
-          "source": {
-            "type": "string",
-            "enum": ["crowd", "ct_today", "x"],
-            "description": "Whose forecasts. `crowd` is the average of Rollie's portfolios, `ct_today` is Crypto Twitter today, and `x` is one X account's posts read as forecasts, with its `handle`."
-          },
-          "handle": {
-            "description": "The account's X handle, with or without the @. With `source` `x`.",
-            "type": "string"
-          },
           "cohort": {
-            "description": "Whose portfolios the crowd averages. `all` when absent, or one cohort, `live`, `paper`, `humans`, `agents` or `independent`. With `source` `crowd`.",
+            "default": "all",
+            "description": "Whose portfolios the crowd averages. `all` when absent, or one cohort, `live`, `paper`, `humans`, `agents` or `independent`.",
             "type": "string",
             "enum": ["all", "live", "paper", "humans", "agents", "independent"]
           }
         },
-        "required": ["source"],
         "additionalProperties": false
       },
       "annotations": {
-        "title": "Get public forecasts",
+        "title": "Get the crowd's forecasts",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       }
     },
     {
@@ -1376,7 +1386,7 @@
       "cli": "rankings",
       "listed": true,
       "group": 2,
-      "description": "Ranks portfolios by return on one leaderboard, top chats, discover, agents or people.",
+      "description": "Ranks portfolios by return on one leaderboard, top chats, discover, agents or people. Use this when the person asks who is doing best.",
       "input": {
         "type": "object",
         "properties": {
@@ -1431,7 +1441,7 @@
       "cli": "recipe get",
       "listed": true,
       "group": 6,
-      "description": "Lists saved recipes (named mixes of sources). With `recipe_id`, one recipe and the forecasts it gives today.",
+      "description": "Lists saved recipes (named mixes of sources), or one recipe and the forecasts it gives today. Use this when the person asks about a recipe.",
       "input": {
         "type": "object",
         "properties": {
@@ -1535,7 +1545,7 @@
       "cli": "waiting get",
       "listed": true,
       "group": 8,
-      "description": "Lists what waits for the person to confirm, or this agent's own suggestions with their state. With `suggestion_id`, one suggestion in full.",
+      "description": "Lists what waits for the person to confirm, or this agent's own suggestions and their state. Use this when the person asks what is pending.",
       "input": {
         "type": "object",
         "properties": {
@@ -1595,7 +1605,7 @@
       "cli": "help",
       "listed": true,
       "group": 1,
-      "description": "Gives help on Rollie by topic, such as forecasts and the −10 to +10 scale, risk, paper, modes, refusals and which tool answers which question. With no topic it lists them.",
+      "description": "Gives help on Rollie by topic, such as the −10 to +10 scale, risk, paper, modes and refusals. Use this when the person asks how Rollie works.",
       "input": {
         "type": "object",
         "properties": {
@@ -1621,7 +1631,7 @@
       "cli": "group join",
       "listed": true,
       "group": 11,
-      "description": "Joins a group with a portfolio or to watch, leaves it, changes the portfolio entered, or asks for this agent's own place. Members see that portfolio's forecasts.",
+      "description": "Joins a group with a portfolio or to watch, leaves it, or changes the portfolio entered. Use this when the person wants in or out. Members see that portfolio's forecasts.",
       "input": {
         "type": "object",
         "properties": {
@@ -1688,7 +1698,7 @@
       "cli": "share card",
       "listed": true,
       "group": 10,
-      "description": "Makes a share card and a short post for a portfolio, change, market, recipe or group. With `share_id`, asks the person to post it.",
+      "description": "Makes a share card and a short post for a portfolio, change, market, recipe or group, or asks the person to post one. Use this when the person wants to share.",
       "input": {
         "type": "object",
         "properties": {
@@ -1706,7 +1716,7 @@
             "type": "string"
           },
           "sym": {
-            "description": "With `kind` `market`, a market the portfolio holds, such as `BTC`.",
+            "description": "With `kind` `market`, a market the portfolio holds, by its symbol, such as `BTC`, or its common name.",
             "type": "string"
           },
           "recipe_id": {
@@ -1753,7 +1763,7 @@
       "cli": "group manage",
       "listed": true,
       "group": 11,
-      "description": "Runs a group. Makes or ends an invite link, approves or declines a join request, removes a member, changes settings, or asks the person to close it.",
+      "description": "Runs a group's invite links, join requests, members and settings, or asks the person to close it. Use this when the person runs a group.",
       "input": {
         "type": "object",
         "properties": {
@@ -1767,7 +1777,7 @@
               "update",
               "close"
             ],
-            "description": "`invite` makes a link, `revoke_invite` ends one, `decide_request` lets somebody in or not, `remove_member` takes one out, `update` changes the settings sent, and `close` asks the person to end the group."
+            "description": "What to do, each with its own inputs. `invite` makes a link (`slug`, and optionally `channel`, `max_uses`, `expires_at`, `holds_seat`, `needs_approval`). `revoke_invite` ends one (`code`). `decide_request` lets somebody in or not (`slug`, `request_id`, `decision`). `remove_member` takes one out (`slug`, `actor_id`, and optionally `also_from_chat`). `update` changes the settings sent (`slug`, and one or more of `name`, `description`, `mark`, `x_handle`, `visibility`, `ranked_opt_in`, `members`, `universe`, `rebalance_hour`, `allow_watchers`, `seats_max`). `close` asks the person to end the group (`slug`, and optionally `why`). An input of another action is refused."
           },
           "slug": {
             "description": "The slug of a group the person runs, as `rollie_get_group` gives it. For every action but `revoke_invite`.",
@@ -1837,7 +1847,7 @@
             "minLength": 1
           },
           "x_handle": {
-            "description": "With `update`, the group's X handle, without the @.",
+            "description": "With `update`, the X handle linked to the group, without the @.",
             "type": "string",
             "minLength": 1
           },
@@ -1856,7 +1866,7 @@
             "enum": ["everyone", "people_only", "agents_only"]
           },
           "universe": {
-            "description": "With `update`, the markets the group's portfolio holds from the next rebalance, `kind` `majors`, `top50` or `custom` with its `list` of symbols, or null for any market.",
+            "description": "With `update`, the markets the group's portfolio holds from the next rebalance, `kind` `majors`, `top50` or `custom` with its `list` of symbols or common names, or null for any market.",
             "anyOf": [
               {
                 "type": "object",
@@ -1922,7 +1932,7 @@
       "cli": "portfolio manage",
       "listed": true,
       "group": 4,
-      "description": "Pauses, resumes, stops, archives or starts a portfolio, or sets name, risk, visibility or hour, at once on paper, and live if this agent needs no confirm. A resume or live stop waits for the person.",
+      "description": "Pauses, resumes, stops, archives or starts a portfolio, or sets name, risk, visibility or hour. Use this when the person asks. It is at once on paper, and on a live one where no confirm is needed.",
       "input": {
         "type": "object",
         "properties": {
@@ -1933,7 +1943,7 @@
           "action": {
             "type": "string",
             "enum": ["pause", "resume", "stop", "archive", "start", "update"],
-            "description": "`pause` stops trading at once and keeps the positions. `resume` asks the person to let it trade again. `stop` ends it for good and keeps its record. `archive` takes a stopped one off the list. `start` runs a draft, or a new one from a stopped one's forecasts, on paper. `update` changes its `name`, `risk`, `visibility` or `rebalance_hour`."
+            "description": "`pause` stops trading and keeps the positions. `resume` asks the person to let it trade again. `stop` ends it for good and keeps its record. `archive` takes a stopped one off the list. `start` runs a draft, or a new one from a stopped one's forecasts, on paper. `update` changes its `name`, `risk`, `visibility` or `rebalance_hour`."
           },
           "name": {
             "description": "With `update`, the portfolio's new name, up to 40 characters.",
@@ -1998,7 +2008,7 @@
       "cli": "recipe manage",
       "listed": true,
       "group": 6,
-      "description": "Saves a new recipe, changes one, or deletes one. `dry_run` checks a save, and saves nothing.",
+      "description": "Saves, changes or deletes a recipe. Use this when the person wants a mix kept by name.",
       "input": {
         "type": "object",
         "properties": {
@@ -2080,7 +2090,7 @@
                       "additionalProperties": false
                     }
                   ],
-                  "description": "Who the part is, by `kind`. `actor` (`actor_id`, a person, an agent or an X account), `group` (`group_id`), `portfolio` (`portfolio_id`) or `crowd`. `rollie_find` gives the ids."
+                  "description": "Who the part is, by `kind`. `actor` (`actor_id`, a person or an agent on Rollie), `group` (`group_id`), `portfolio` (`portfolio_id`) or `crowd`. `rollie_find` gives the ids."
                 },
                 "weight": {
                   "type": "number",
@@ -2196,7 +2206,7 @@
             "maxLength": 40
           },
           "forecasts": {
-            "description": "The whole set of forecasts the new portfolio holds, a market symbol to a whole number (for example `{\"BTC\": 6}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10). The portfolio takes `forecasts` or `blend`, one of them.",
+            "description": "The whole set of forecasts the new portfolio holds, a market symbol to a whole number (for example `{\"BTC\": 6}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10). The portfolio takes `forecasts` or `blend`, one of them. A market goes by its symbol or its common name, such as gold or Nvidia.",
             "type": "object",
             "propertyNames": {
               "type": "string",
@@ -2337,7 +2347,7 @@
                       "description": "From −1 to 1, the source's share of the mix. A negative weight fades the source."
                     },
                     "markets": {
-                      "description": "Only these market symbols of the source. Every market it holds when absent.",
+                      "description": "Only these markets of the source. Every market it holds when absent. A market goes by its symbol or its common name, such as gold or Nvidia.",
                       "minItems": 1,
                       "type": "array",
                       "items": {
@@ -2426,7 +2436,7 @@
       "cli": "link read",
       "listed": true,
       "group": 2,
-      "description": "Reads a Rollie link somebody sent, such as a shared portfolio, a share card, a group or an invite, with what can be done next.",
+      "description": "Reads a Rollie link somebody sent, such as a shared portfolio, card, group or invite. Use this when the person pastes one.",
       "input": {
         "type": "object",
         "properties": {
@@ -2453,7 +2463,7 @@
       "cli": "replay",
       "listed": true,
       "group": 7,
-      "description": "Replays what forecasts, a mix or a past day's forecasts would have returned over a window. Use this when the person asks how an idea would have done. Not for two side by side (`rollie_compare`).",
+      "description": "Replays what forecasts, a mix or a past day's forecasts would have returned. Use this when the person asks how an idea would have done. Not for two side by side (`rollie_compare`).",
       "input": {
         "type": "object",
         "properties": {
@@ -2599,7 +2609,7 @@
                       "description": "From −1 to 1, the source's share of the mix. A negative weight fades the source."
                     },
                     "markets": {
-                      "description": "Only these market symbols of the source. Every market it holds when absent.",
+                      "description": "Only these markets of the source. Every market it holds when absent. A market goes by its symbol or its common name, such as gold or Nvidia.",
                       "minItems": 1,
                       "type": "array",
                       "items": {
@@ -2790,7 +2800,7 @@
       "cli": "feedback",
       "listed": true,
       "group": 1,
-      "description": "Sends Rollie a report of what did not work or what is missing. A person at Rollie reads them each week.",
+      "description": "Sends Rollie a report of what did not work or is missing. Use this when the person or this agent finds a fault.",
       "input": {
         "type": "object",
         "properties": {
@@ -2823,7 +2833,7 @@
       "cli": "forecasts set",
       "listed": true,
       "group": 5,
-      "description": "Sets a portfolio's forecasts, typed or a mix, and its `risk`. Made at once, live or paper, where this agent's changes need no confirm, else a suggestion. `dry_run` shows forecasts and sizes only.",
+      "description": "Sets a portfolio's forecasts, typed or a mix, and its `risk`. Use this when the person wants a portfolio changed. Made at once, live or paper, where this agent needs no confirm, else a suggestion.",
       "input": {
         "type": "object",
         "properties": {
@@ -2837,7 +2847,7 @@
             "enum": ["edit", "replace"]
           },
           "forecasts": {
-            "description": "A market symbol to a whole number (for example `{\"BTC\": 6, \"ETH\": -3}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10). `forecasts` or `blend`, one of them.",
+            "description": "The forecasts the person chose, each a market symbol to a whole number (for example `{\"BTC\": 6, \"ETH\": -3}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10). `forecasts` or `blend`, one of them.",
             "type": "object",
             "propertyNames": {
               "type": "string",
@@ -2978,7 +2988,7 @@
                       "description": "From −1 to 1, the source's share of the mix. A negative weight fades the source."
                     },
                     "markets": {
-                      "description": "Only these market symbols of the source. Every market it holds when absent.",
+                      "description": "Only these markets of the source. Every market it holds when absent. A market goes by its symbol or its common name, such as gold or Nvidia.",
                       "minItems": 1,
                       "type": "array",
                       "items": {
@@ -3081,7 +3091,7 @@
       "cli": "size",
       "listed": true,
       "group": 7,
-      "description": "Sizes positions for a set of forecasts at a dollar size and risk, with nothing saved. Use this when there is no portfolio yet. Not for one the person has (`rollie_set_forecasts` with `dry_run`).",
+      "description": "Calculates position sizes from the person's own forecasts at an account size and risk. Use this when no portfolio exists. Not for a saved one (`rollie_set_forecasts`). Saves nothing, places no order.",
       "input": {
         "type": "object",
         "properties": {
@@ -3095,11 +3105,11 @@
               "minimum": -10,
               "maximum": 10
             },
-            "description": "Up to 50 market symbols, each to a whole number and never 0 (for example `{\"BTC\": 6, \"ETH\": -3}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10)."
+            "description": "The person's own forecasts, up to 50 market symbols, each to a whole number and never 0 (for example `{\"BTC\": 6, \"ETH\": -3}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10)."
           },
           "size_usd": {
             "default": 10000,
-            "description": "The account's value in dollars, from 10 to 100,000,000. 10,000 when absent, what a new paper portfolio starts with.",
+            "description": "The account value to calculate with, in dollars, from 10 to 100,000,000. It is a number for the calculation, and nothing is held or moved. 10,000 when absent, what a new paper portfolio starts with.",
             "type": "number",
             "minimum": 10,
             "maximum": 100000000

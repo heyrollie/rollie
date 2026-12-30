@@ -2,7 +2,7 @@
 
 Needs a Rollie account. Sign in on the page that opens when you connect.
 
-Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading. Your AI suggests; you confirm.
+Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading.
 
 It can't place an order, move money or take a portfolio live. On a portfolio that holds real money it leaves a suggestion, and you confirm it in the Rollie app. Paper portfolios are simulated.
 

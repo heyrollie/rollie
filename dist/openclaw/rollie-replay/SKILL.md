@@ -26,7 +26,7 @@ very bearish to +10 very bullish, 0 none.
 ## Gotchas
 
 - Four labels, never mixed: `record` is what a live portfolio did, `paper` a simulated portfolio from the day it started,
-  `replay` forecasts run over past market data, `read` Rollie's reading of public posts.
+  `replay` forecasts run over past market data, `read` forecasts observed from what an account said publicly.
 - A replay uses forecasts chosen today, so the person already knows how those markets moved. A replay with `since` is
   the one that starts from forecasts fixed on a past date.
 - A replay leaves out funding between longs and shorts. The answer says so.

@@ -2,7 +2,7 @@
   "name": "rollie",
   "displayName": "Rollie: AI Trading Portfolio",
   "version": "0.1.0",
-  "description": "Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading. Your AI suggests; you confirm. It cannot place an order, move money or take a portfolio live.",
+  "description": "Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading.",
   "author": {
     "name": "Keel Software, Inc.",
     "email": "support@heyrollie.com",
@@ -38,7 +38,7 @@
     "paper-portfolio",
     "ai-agents"
   ],
-  "documentationUrl": "https://heyrollie.com/agent.md",
+  "documentationUrl": "https://heyrollie.com/agents",
   "supportUrl": "https://heyrollie.com/support",
   "privacyPolicyUrl": "https://heyrollie.com/privacy",
   "termsOfServiceUrl": "https://heyrollie.com/terms"

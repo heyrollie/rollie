@@ -2,7 +2,7 @@
 
 Needs Hermes >=1.0.7 and a Rollie account. Sign in once with `hermes mcp login rollie`.
 
-Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading. Your AI suggests; you confirm. It trades a live portfolio only if you turn that on, and then it changes it at once.
+Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading. It trades a live portfolio only if you turn that on, and then it changes it at once.
 
 You give each market a forecast: a rating from −10 (very bearish) to +10 (very bullish). Rollie does the position sizing.
 

@@ -16,8 +16,7 @@ perps from the person's forecasts, holds it and rebalances it.
 are three ways to begin. Nothing is made until the person picks one.
 
 - **Look around.** `rollie_get_markets` lists the markets a forecast can use, and with `sym` gives one market's last
-  closes and the crowd's forecast. `rollie_get_public_forecasts` with `source: "crowd"` gives the average of Rollie's
-  portfolios.
+  closes and the crowd's forecast. `rollie_get_public_forecasts` gives the average of Rollie's portfolios.
 - **Start on paper.** The person names a few markets and how bullish or bearish they are on each. `rollie_size_positions`
   shows the positions those forecasts give and saves nothing. `rollie_new_paper_portfolio` makes and starts the
   portfolio.

@@ -45,3 +45,9 @@ cli/tool-manifest.json
 cli/scripts/*.ts
 cli/src/*.ts
 cli/test/*.ts
+# The folder Claude's plugin directory reads: the copy stages dist/claude-directory here and adds its image.
+plugins/rollie/.claude-plugin/plugin.json
+plugins/rollie/.claude-plugin/icon.png
+plugins/rollie/.mcp.json
+plugins/rollie/README.md
+plugins/rollie/skills/*/SKILL.md

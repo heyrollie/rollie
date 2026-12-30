@@ -3,7 +3,7 @@
 Needs OpenClaw, Node 22 or newer for the `rollie` command, and a Rollie key set as `ROLLIE_KEY` in OpenClaw's own
 credential setting.
 
-Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading. Your AI suggests; you confirm. It trades a live portfolio only if you turn that on, and then it changes it at once.
+Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading. It trades a live portfolio only if you turn that on, and then it changes it at once.
 
 Six skills, one a folder, each licensed MIT-0 on ClawHub.
 

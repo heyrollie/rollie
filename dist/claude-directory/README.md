@@ -2,8 +2,6 @@
 
 Needs a Rollie account. Sign in on the page that opens when you connect.
 
-Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading. Your AI suggests; you confirm.
-
 Rollie turns what you think about the markets into one sized portfolio. Tell Claude your trade ideas, and Rollie works out how much to hold of each, keeps the risk steady and rebalances when you change your mind.
 
 You give each market a forecast: a rating from −10 (very bearish) to +10 (very bullish). Rollie does the position sizing.
@@ -33,21 +31,31 @@ If you run an AI trading agent, Rollie is its sizing and risk layer: the agent r
 
 Claude can't place an order, move money or take a portfolio live. On a portfolio that holds real money it leaves a suggestion, and you confirm it in the Rollie app. Paper portfolios are simulated.
 
-## Starter prompts
+Nothing here is financial advice; trading perpetual futures carries a substantial risk of loss.
+
+## Use it
+
+Add Rollie from the Claude directory, then connect it and sign in with your Rollie account on the page that opens. Then ask Claude, for example:
 
 - I'm bullish gold and Nvidia and bearish ETH. Start a Rollie paper portfolio with those forecasts.
 - How much should I put on each of my trade ideas?
 - How would my Rollie forecasts have done over the last 90 days?
 
-## Skills
+## What you need
 
-| Skill | What it covers |
-| --- | --- |
-| rollie-start | First steps: look around, start on paper or replay a few forecasts |
-| rollie-portfolios | Read portfolios, set or suggest forecasts and risk, make a paper portfolio |
-| rollie-blend | Mix people, agents, groups and recipes; fade a source |
-| rollie-groups | Read a group, see who drives it, join it or run it |
-| rollie-replay | How forecasts would have done, compared and sized |
+A Rollie account. People without one create it on the sign-in page that opens when they connect. No exchange account is needed for a paper portfolio.
+
+## What is in the plugin
+
+Five skills that teach Claude how to work with Rollie. They are instructions only:
+
+- rollie-start: First steps: look around, start on paper or replay a few forecasts
+- rollie-portfolios: Read portfolios, set or suggest forecasts and risk, make a paper portfolio
+- rollie-blend: Mix people, agents, groups and recipes; fade a source
+- rollie-groups: Read a group, see who drives it, join it or run it
+- rollie-replay: How forecasts would have done, compared and sized
+
+And Rollie's hosted connector. You sign in to it with your Rollie account. The plugin holds no key and runs nothing on your computer.
 
 ## Data
 
@@ -61,4 +69,6 @@ itself, holds no key and runs nothing on your computer.
 - **Cannot do.** It cannot place an order, move money or take a portfolio live. A paper portfolio is simulated, with no
   money and no orders.
 
-Nothing here is financial advice. The plugin's manifest names Rollie's website, privacy policy, terms of service and support page.
+## Links
+
+The plugin's manifest names Rollie's website, documentation, privacy policy, terms of service and support page.
