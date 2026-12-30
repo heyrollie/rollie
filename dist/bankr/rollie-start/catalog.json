@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "slug": "rollie-start",
+  "provider": "Rollie",
+  "providerUrl": "https://heyrollie.com",
+  "logo": "logo.svg",
+  "demo": {
+    "title": "rollie-start",
+    "language": "text",
+    "code": "# 1. Read the account; nothing changes\nrollie_get_overview {}\n# 2. What a few forecasts would have returned\nrollie_replay {\"forecasts\": {\"BTC\": 6, \"ETH\": -3}}\n# 3. After the user's yes: a simulated paper portfolio\nrollie_new_paper_portfolio {\"forecasts\": {\"BTC\": 6, \"ETH\": -3}}"
+  },
+  "setup": [
+    "Install the skill with the button below",
+    "Sign in to Rollie when the browser opens; the account is made there",
+    "On a live portfolio a change is a suggestion the user approves in Rollie, or is made at once where they set this agent's changes to need no confirm"
+  ],
+  "install": {
+    "type": "bankr",
+    "repoPath": "rollie-start",
+    "command": "install the rollie-start skill from https://github.com/BankrBot/skills/tree/main/rollie-start"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rollie": {
+      "type": "http",
+      "url": "https://heyrollie.com/mcp/direct"
+    }
+  }
+}

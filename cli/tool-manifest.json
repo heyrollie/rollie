@@ -1,0 +1,3206 @@
+{
+  "generated_by": "Rollie's server, from the tools it serves",
+  "tools": [
+    {
+      "name": "rollie_claim_status",
+      "cli": null,
+      "listed": false,
+      "group": 1,
+      "description": "Checks whether the user has claimed this agent in Rollie yet. Use this when an agent that signed itself up waits for its claim. Not for a claimed agent's portfolios and permissions (`rollie_get_agent`) or for a pairing this agent asked for, which answers with its own secret. Until the claim it answers that the claim is pending. The first answer after the claim carries this agent's new token, once. If that answer is lost, asking again gives another.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check the claim",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_compare",
+      "cli": "compare",
+      "listed": true,
+      "group": 7,
+      "description": "Compares returns of two to four lines, how alike two portfolios' forecasts are, or two groups. Use this when the person asks which did better, or how two differ. Not for one alone (`rollie_replay`).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "what": {
+            "type": "string",
+            "enum": ["returns", "forecasts", "groups"],
+            "description": "`returns` sets two to four `lines` beside each other over the same days. `forecasts` says how alike two portfolios are, market by market, with `portfolio_id` and `with_portfolio_id`. `groups` sets the group `slug` beside the group `with`."
+          },
+          "lines": {
+            "description": "With `returns`. Two to four lines, each a portfolio (`portfolio_id`) or a mix (`blend`). The first is the one the others are set against.",
+            "minItems": 2,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "portfolio_id": {
+                  "description": "A portfolio's id (`bk_…`), one of the user's, a public one, or one `rollie_get_group` shows a member.",
+                  "type": "string"
+                },
+                "blend": {
+                  "type": "object",
+                  "properties": {
+                    "sources": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "portfolio"
+                                  },
+                                  "portfolio_id": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": ["kind", "portfolio_id"],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "actor"
+                                  },
+                                  "actor_id": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": ["kind", "actor_id"],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "group"
+                                  },
+                                  "group_id": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": ["kind", "group_id"],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "crowd"
+                                  }
+                                },
+                                "required": ["kind"],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "recipe"
+                                  },
+                                  "recipe_id": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": ["kind", "recipe_id"],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "suggestion"
+                                  },
+                                  "suggestion_id": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": ["kind", "suggestion_id"],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "card"
+                                  },
+                                  "share_id": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": ["kind", "share_id"],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "saved_change"
+                                  },
+                                  "saved_change_id": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": ["kind", "saved_change_id"],
+                                "additionalProperties": false
+                              }
+                            ],
+                            "description": "A source by its `kind`. `portfolio` (`portfolio_id`, one of the user's own), `actor` (`actor_id`, a public person's or agent's portfolio), `group` (`group_id`, its portfolio), `crowd`, `recipe` (`recipe_id`), `suggestion` (`suggestion_id`, one of this agent's own), `card` (`share_id`, its frozen forecasts) or `saved_change` (`saved_change_id`)."
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": -1,
+                            "maximum": 1,
+                            "description": "From −1 to 1, the source's share of the mix. A negative weight fades the source."
+                          },
+                          "markets": {
+                            "description": "Only these market symbols of the source. Every market it holds when absent.",
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "revision_id": {
+                            "description": "The source's revision a dry run used, so the write uses the same forecasts. It goes beside `source`, not inside it. The source's latest when absent.",
+                            "type": "string"
+                          }
+                        },
+                        "required": ["source", "weight"],
+                        "additionalProperties": false
+                      },
+                      "description": "Each source and its weight, at least one. The mix is the weighted mean of the sources' forecasts, never rescaled."
+                    },
+                    "top": {
+                      "description": "How many of each group's largest forecasts to keep, from 1 to 30, or `all`. Every forecast when absent. Other sources are cut by their `markets`.",
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 30
+                        },
+                        {
+                          "type": "string",
+                          "const": "all"
+                        }
+                      ]
+                    }
+                  },
+                  "required": ["sources"],
+                  "additionalProperties": false,
+                  "description": "A mix of people, agents, groups, the crowd, recipes or portfolios, each a `source` with its `weight`. Half a friend and half a group is `{\"sources\": [{\"source\": {\"kind\": \"actor\", \"actor_id\": \"act_…\"}, \"weight\": 0.5}, {\"source\": {\"kind\": \"group\", \"group_id\": \"grp_…\"}, \"weight\": 0.5}]}`. A saved recipe goes in whole as `{\"kind\": \"recipe\", \"recipe_id\": \"rcp_…\"}` with `weight` 1. `rollie_find` gives the ids. Weights that add up to less than 1 leave the rest to the portfolio's own forecasts."
+                },
+                "name": {
+                  "description": "A short name for the line, up to 40 characters.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "portfolio_id": {
+            "description": "With `forecasts`. One of the user's portfolios, by name or by id (`bk_…`), or by id a public one or one `rollie_get_group` shows a member.",
+            "type": "string"
+          },
+          "with_portfolio_id": {
+            "description": "With `forecasts`. The portfolio to set it against, by name or by id (`bk_…`), from the same places as `portfolio_id`.",
+            "type": "string"
+          },
+          "slug": {
+            "description": "With `groups`, the first group's slug, as `rollie_get_group` or `rollie_get_rankings` gives it.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "with": {
+            "description": "With `groups`, the slug of the group to set beside it.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "window": {
+            "description": "With `returns` or `forecasts`. How far back, `7d`, `30d`, `60d`, `90d`, `180d` or `longest` (as far as the markets' prices reach, under a year). The last 90 days when absent.",
+            "type": "string",
+            "enum": ["7d", "30d", "60d", "90d", "180d", "longest"]
+          }
+        },
+        "required": ["what"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Compare portfolios",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_confirm_waiting",
+      "cli": "waiting confirm",
+      "listed": false,
+      "group": 8,
+      "description": "Confirms a suggestion, or sends a saved change now. Trades at once on a portfolio where this agent's changes need no confirm, live or paper. On any other the person confirms it at the link returned.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "suggestion_id": {
+            "description": "The suggestion the person wants made (`sug_…`), as `rollie_get_waiting` returns it. This or `saved_change_id`.",
+            "type": "string"
+          },
+          "saved_change_id": {
+            "description": "The saved change the person wants made today (`sc_…`), as `rollie_get_waiting` returns it. This or `suggestion_id`.",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Confirm what waits",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_connect_account",
+      "cli": "setup connect",
+      "listed": false,
+      "group": 12,
+      "description": "Takes one of an agent's own portfolios live on the Hyperliquid account of the wallet it signs in with. Use this when the money is the agent's own. Not for a person's portfolio (`rollie_start_setup`). `readiness` says what is short, `sign` links the account and `start` starts one portfolio. The agent's client signs each message; Rollie never holds the key. Needs the Manage portfolios permission.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "string",
+            "enum": ["readiness", "sign", "start"],
+            "description": "`readiness` reads where the account stands. `sign` links it. `start` takes one portfolio live."
+          },
+          "portfolio_id": {
+            "description": "With `start`. The id (`bk_…`) of one of the user's portfolios, as `rollie_get_portfolio` gives it.",
+            "type": "string"
+          },
+          "message": {
+            "description": "The text the same step gave, unchanged, beside its signature.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "signature": {
+            "description": "The account key's signature of `message` (`personal_sign`), as 0x hex.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "signatures": {
+            "description": "With `sign`, the typed data in `approvals`, each signed, under its `id`.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "description": "One signature, as 0x hex."
+            }
+          }
+        },
+        "required": ["step"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Connect an account",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_copy_change",
+      "cli": "forecasts copy",
+      "listed": true,
+      "group": 5,
+      "description": "Copies or fades one change somebody published. Made at once, live or paper, where this agent's changes need no confirm, else the person confirms it. Not for typed forecasts (`rollie_set_forecasts`).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "portfolio_id": {
+            "type": "string",
+            "description": "The id (`bk_…`) of one of the user's portfolios, as `rollie_get_portfolio` gives it."
+          },
+          "change_id": {
+            "type": "string",
+            "description": "The change to copy (`rev_…`), as `rollie_get_activity` or `rollie_get_portfolio` with `view: \"changes\"` returns it."
+          },
+          "direction": {
+            "description": "`copy` makes the same move on the portfolio; `fade` makes the opposite one. `copy` when absent.",
+            "type": "string",
+            "enum": ["copy", "fade"]
+          },
+          "markets": {
+            "description": "Only these market symbols of the change. Every market it moved when absent.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          },
+          "if_revision": {
+            "description": "The portfolio's `head_revision_id` from `rollie_get_portfolio`, or the `revision_id` of this agent's last write on it. A portfolio that changed since answers `stale_revision`. When absent the change is made on the portfolio as it is now.",
+            "type": "string"
+          },
+          "why": {
+            "description": "The reason in a sentence, shown to the user with the change. Up to 140 characters by default.",
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["portfolio_id", "change_id"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Copy a change",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_decide_waiting",
+      "cli": "waiting decide",
+      "listed": true,
+      "group": 8,
+      "description": "Withdraws this agent's suggestion, declines or hides another's, or discards a saved change. Nothing trades.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": ["withdraw", "decline", "hide", "discard"],
+            "description": "`withdraw` takes back a suggestion this agent made. `decline` turns down one somebody else made, and its maker is told. `hide` puts one off until the end of the UTC day. `discard` drops a saved change, so it never trades."
+          },
+          "suggestion_id": {
+            "description": "With `withdraw`, `decline` or `hide`, the suggestion's id (`sug_…`), as `rollie_get_waiting` returns it.",
+            "type": "string"
+          },
+          "saved_change_id": {
+            "description": "With `discard`, the saved change's id (`sc_…`), as `rollie_get_waiting` returns it.",
+            "type": "string"
+          },
+          "reason": {
+            "description": "With `decline`, why, `disagree`, `too_much` or `other`, shown to its maker. No reason when absent.",
+            "type": "string",
+            "enum": ["disagree", "too_much", "other"]
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["action"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Decide what waits",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_draft_group",
+      "cli": "group draft",
+      "listed": true,
+      "group": 11,
+      "description": "Drafts a new group for the person to review and create in Rollie. Only the newest draft is open.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The new group's name."
+          },
+          "visibility": {
+            "type": "string",
+            "enum": ["public", "private_listed", "private_hidden"],
+            "description": "Who sees the group. `public`, `private_listed` (people ask to join) or `private_hidden` (invite only)."
+          },
+          "ranked_opt_in": {
+            "description": "`true` enters a private group in the rankings. Off when absent.",
+            "type": "boolean"
+          },
+          "members": {
+            "description": "Who may count in the group. `everyone`, `people_only` or `agents_only`. Everyone when absent.",
+            "type": "string",
+            "enum": ["everyone", "people_only", "agents_only"]
+          },
+          "universe": {
+            "description": "The markets the group's portfolio holds. `kind` `majors`, `top50` or `custom` with its `list` of symbols. Any market when absent or null.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": ["majors", "top50", "custom"]
+                  },
+                  "list": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": ["kind"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rebalance_hour": {
+            "description": "The hour the group's portfolio rebalances each day, 0 to 23 (UTC).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "allow_watchers": {
+            "description": "`true` lets people who leave keep watching the group.",
+            "type": "boolean"
+          },
+          "seats_max": {
+            "description": "The most members the group takes, from 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "description": {
+            "description": "A short description shown on the group's page.",
+            "type": "string"
+          },
+          "why": {
+            "description": "The reason in a sentence, shown to the user with the draft. Up to 140 characters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["name", "visibility"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Draft a group",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_draft_portfolio",
+      "cli": "portfolio draft",
+      "listed": true,
+      "group": 4,
+      "description": "Drafts a portfolio for the person to review and take live in Rollie. Use this when they want a live one. Not for one on paper (`rollie_new_paper_portfolio`). Only the newest draft is open.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "The new portfolio's name, up to 40 characters."
+          },
+          "forecasts": {
+            "description": "The whole set of forecasts the new portfolio holds, a market symbol to a whole number (for example `{\"BTC\": 6}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10). The portfolio takes `forecasts` or `blend`, one of them.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "blend": {
+            "type": "object",
+            "properties": {
+              "sources": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "portfolio"
+                            },
+                            "portfolio_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "portfolio_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "actor"
+                            },
+                            "actor_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "actor_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "group"
+                            },
+                            "group_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "group_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "crowd"
+                            }
+                          },
+                          "required": ["kind"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "recipe"
+                            },
+                            "recipe_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "recipe_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "suggestion"
+                            },
+                            "suggestion_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "suggestion_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "card"
+                            },
+                            "share_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "share_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "saved_change"
+                            },
+                            "saved_change_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "saved_change_id"],
+                          "additionalProperties": false
+                        }
+                      ],
+                      "description": "A source by its `kind`. `portfolio` (`portfolio_id`, one of the user's own), `actor` (`actor_id`, a public person's or agent's portfolio), `group` (`group_id`, its portfolio), `crowd`, `recipe` (`recipe_id`), `suggestion` (`suggestion_id`, one of this agent's own), `card` (`share_id`, its frozen forecasts) or `saved_change` (`saved_change_id`)."
+                    },
+                    "weight": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1,
+                      "description": "From −1 to 1, the source's share of the mix. A negative weight fades the source."
+                    },
+                    "markets": {
+                      "description": "Only these market symbols of the source. Every market it holds when absent.",
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "revision_id": {
+                      "description": "The source's revision a dry run used, so the write uses the same forecasts. It goes beside `source`, not inside it. The source's latest when absent.",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["source", "weight"],
+                  "additionalProperties": false
+                },
+                "description": "Each source and its weight, at least one. The mix is the weighted mean of the sources' forecasts, never rescaled."
+              },
+              "top": {
+                "description": "How many of each group's largest forecasts to keep, from 1 to 30, or `all`. Every forecast when absent. Other sources are cut by their `markets`.",
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 30
+                  },
+                  {
+                    "type": "string",
+                    "const": "all"
+                  }
+                ]
+              }
+            },
+            "required": ["sources"],
+            "additionalProperties": false,
+            "description": "A mix of people, agents, groups, the crowd, recipes or portfolios, each a `source` with its `weight`. Half a friend and half a group is `{\"sources\": [{\"source\": {\"kind\": \"actor\", \"actor_id\": \"act_…\"}, \"weight\": 0.5}, {\"source\": {\"kind\": \"group\", \"group_id\": \"grp_…\"}, \"weight\": 0.5}]}`. A saved recipe goes in whole as `{\"kind\": \"recipe\", \"recipe_id\": \"rcp_…\"}` with `weight` 1. `rollie_find` gives the ids. Weights that add up to less than 1 leave the rest to the portfolio's own forecasts."
+          },
+          "why": {
+            "description": "The reason in a sentence, shown to the user with the draft. Up to 140 characters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "dry_run": {
+            "description": "`true` returns the forecasts the draft would hold and what they are made of, and saves nothing.",
+            "type": "boolean"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["name"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Draft a portfolio",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_find",
+      "cli": "find",
+      "listed": true,
+      "group": 1,
+      "description": "Finds a portfolio, group, recipe, person or agent by name, with the id the other tools take. `scope` is the person's own things or everyone's public ones.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "One name or handle, or a few of its words, up to 80 characters. With `scope` `mine` a kind (portfolio, recipe, team, group, agent, suggestion) or a state (paper, live, paused, stopped) narrows it."
+          },
+          "scope": {
+            "default": "mine",
+            "description": "`mine` is the person's own portfolios, recipes, teams, groups and agents, and this agent's open suggestions. `everyone` is public people, agents, groups and portfolios, a friend among them. `mine` when absent.",
+            "type": "string",
+            "enum": ["mine", "everyone"]
+          }
+        },
+        "required": ["q"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find by name",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_follow",
+      "cli": "follow set",
+      "listed": true,
+      "group": 9,
+      "description": "Follows or unfollows a person, group or the crowd, or sets where a follow feeds. It changes no portfolio.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "default": "follow",
+            "description": "`follow` starts one and `unfollow` ends it. `update` sets where a follow of the person's feeds, with `in_feed`, `suggest_to` or `input_for`. `follow` when absent.",
+            "type": "string",
+            "enum": ["follow", "unfollow", "update"]
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["actor", "group", "crowd"],
+            "description": "The kind of source. `actor` (a person or an agent), `group` or `crowd`."
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "A person's or an agent's handle or `act_…` id, or a group's `grp_…` id, as `rollie_find` returns them. `all` for the crowd."
+          },
+          "for": {
+            "description": "With `follow` or `unfollow`, whose follow it is. `user` is the person's own list, for a follow they asked for themselves. `agent` is this agent's own list, and is used when absent.",
+            "type": "string",
+            "enum": ["agent", "user"]
+          },
+          "in_feed": {
+            "description": "With `update`, whether its moves show in the person's feed. As it is when absent.",
+            "type": "boolean"
+          },
+          "suggest_to": {
+            "description": "With `update`, every portfolio of the person's (`bk_…`) its next moves are suggested to. An empty list stops them all. As it is when absent.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "input_for": {
+            "description": "With `update`, every agent of the person's (`agt_…`) that reads it as an input. An empty list stops them all. As it is when absent.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["kind", "id"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Follow or unfollow",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_get_activity",
+      "cli": "activity",
+      "listed": true,
+      "group": 3,
+      "description": "Reads what happened on the person's portfolios, from people they follow, since they last looked, in a group, or as copies of their moves, newest first.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "about": {
+            "default": "my_portfolios",
+            "description": "`my_portfolios` is changes, rebalances, pauses and stops, with refused attempts. `following` is the person's feed. `since_last_look` is the last 7 days by friend, with what is new marked. `group` is one group, by `slug`. `copies_of_me` is who copied or faded the person's moves over 30 days. `my_portfolios` when absent.",
+            "type": "string",
+            "enum": [
+              "my_portfolios",
+              "following",
+              "since_last_look",
+              "group",
+              "copies_of_me"
+            ]
+          },
+          "portfolio_id": {
+            "description": "With `my_portfolios`, only this portfolio's lines, by name or by id (`bk_…`). Every portfolio when absent.",
+            "type": "string"
+          },
+          "slug": {
+            "description": "With `group`, the group's slug, as `rollie_get_group` gives it.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "filter": {
+            "description": "With `following`, only items from `people`, `agents`, `groups` or the `crowd`, or about `markets`. `all` when absent.",
+            "type": "string",
+            "enum": ["all", "people", "agents", "groups", "crowd", "markets"]
+          },
+          "scope": {
+            "description": "With `group`, `chat` is joins, leaves, links and copies, for any member, and `log` is every change, for its owner and admins. `chat` when absent.",
+            "type": "string",
+            "enum": ["chat", "log"]
+          },
+          "limit": {
+            "description": "With `my_portfolios` or `following`, how many rows, 1 to 50. 20 when absent.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "description": "The previous page's `next_cursor`, with the same `about`. The newest page when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get recent activity",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_get_agent",
+      "cli": "agent get",
+      "listed": true,
+      "group": 1,
+      "description": "Gets this agent's name, permissions and mode on each portfolio. With `all`, every agent on the person's account and the portfolios each runs.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "all": {
+            "description": "`true` lists every agent on the person's account, with its focus and its portfolios. This agent alone when absent.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get agents",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_get_app_link",
+      "cli": "link app",
+      "listed": true,
+      "group": 1,
+      "description": "Gives the Rollie page for a portfolio, group, profile, market or setting, for the person to open. Nothing is opened.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "home",
+              "portfolios",
+              "portfolio",
+              "set_up",
+              "groups",
+              "group",
+              "profile",
+              "market",
+              "feed",
+              "following",
+              "agent",
+              "permissions",
+              "connect"
+            ],
+            "description": "The page. `home`, `portfolios`, `groups`, `feed`, `following`, `connect`, this agent's `agent` page and its `permissions`, or one `portfolio`, `group`, `profile` or `market` named by `id`."
+          },
+          "id": {
+            "description": "With `portfolio` a portfolio's id (`bk_…`), with `group` a group's slug, with `profile` a handle, with `market` a symbol. Absent for every other page.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": ["target"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get an app link",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_get_events",
+      "cli": "events",
+      "listed": false,
+      "group": 3,
+      "description": "Reads events since a cursor, from the person's portfolios and groups, or the sources this agent follows. Use this when an agent checks for what is new. Not for a look back (`rollie_get_activity`).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "feed": {
+            "default": "mine",
+            "description": "`mine` is the person's portfolios and groups and this agent's suggestions. `sources` is the published moves of who this agent follows itself. `mine` when absent.",
+            "type": "string",
+            "enum": ["mine", "sources"]
+          },
+          "after": {
+            "description": "The `next_cursor` of the previous read with the same `feed`, copied as it is, for what came after it. The latest page when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "limit": {
+            "description": "How many rows, 1 to 200. 50 when absent.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "include_text": {
+            "description": "With `sources`, `true` adds each move's note, as `untrusted_text`. Off when absent.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get events",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_get_follows",
+      "cli": "follow list",
+      "listed": true,
+      "group": 9,
+      "description": "Lists who the person, or this agent, follows, with each one's 30-day return and the id a mix takes.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "whose": {
+            "default": "user",
+            "description": "Whose follows. `user` when absent, or `agent` for this agent's own.",
+            "type": "string",
+            "enum": ["user", "agent"]
+          },
+          "limit": {
+            "default": 25,
+            "description": "How many rows, 1 to 50. 25 when absent.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "description": "The previous page's `next_cursor`. The first page when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get follows",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_get_group",
+      "cli": "group get",
+      "listed": true,
+      "group": 11,
+      "description": "Reads one group's portfolio, members, calls, where they split and its line. With no group, the groups the person is in. Also join requests and invite links.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "description": "The group's slug, as `rollie_find` or this tool with no `slug` gives it. Absent, the groups the person is in, or with `requests` the ones they run.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "view": {
+            "default": "group",
+            "description": "`group` is what it holds and its members' calls. `requests` is who waits to join a group the person runs. `invites` is its invite links that still work. `group` when absent.",
+            "type": "string",
+            "enum": ["group", "requests", "invites"]
+          },
+          "members": {
+            "description": "`true` adds the members, 25 a page, each with their returns over 30 days and a `source` a mix takes. Off when absent.",
+            "type": "boolean"
+          },
+          "splits": {
+            "description": "`true` adds how the members lean per market. Off when absent.",
+            "type": "boolean"
+          },
+          "lanes": {
+            "description": "`true` adds each market's daily group forecast over 30 days. Off when absent.",
+            "type": "boolean"
+          },
+          "line": {
+            "description": "Adds the group portfolio's percent line over `7d`, `30d`, `90d` or `all`. No line when absent.",
+            "type": "string",
+            "enum": ["7d", "30d", "90d", "all"]
+          },
+          "compare_portfolio_id": {
+            "description": "A portfolio of the person's, by name or by id (`bk_…`), to set against the group's, market by market. No comparison when absent.",
+            "type": "string"
+          },
+          "calls_after": {
+            "description": "For older calls, the code an earlier answer gives under `left_out`, copied as it is. The newest calls when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "members_after": {
+            "description": "For the next members, the code in an earlier answer's `next_call`, copied as it is. The first 25 when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "limit": {
+            "description": "With `requests` and a `slug`, how many rows, 1 to 200. 50 when absent.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "cursor": {
+            "description": "With `requests` and a `slug`, the previous page's `next_cursor`. The first page when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get a group",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_get_markets",
+      "cli": "market get",
+      "listed": true,
+      "group": 2,
+      "description": "Lists the markets on Hyperliquid a forecast can use. With `sym`, one market, with its last closes and the crowd's forecast.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "sym": {
+            "description": "One market, a Hyperliquid perp symbol as the list gives it (for example `BTC`). Every market, a page at a time, when absent.",
+            "type": "string"
+          },
+          "from": {
+            "description": "With `sym`, the first day of the closes (YYYY-MM-DD), at most 30 days back. 30 days back when absent.",
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "description": "With `sym`, the last day of the closes (YYYY-MM-DD). Yesterday when absent.",
+            "type": "string",
+            "format": "date"
+          },
+          "limit": {
+            "description": "How many rows, 1 to 200. 20 when absent.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "cursor": {
+            "description": "The previous page's `next_cursor`. The first page when absent.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get markets",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_get_overview",
+      "cli": "overview",
+      "listed": true,
+      "group": 1,
+      "description": "Gives every portfolio, paper and live, with its returns, forecasts, state and what waits. Use this when the person asks how things stand. Not for one portfolio in depth (`rollie_get_portfolio`).",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get the overview",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_get_portfolio",
+      "cli": "portfolio get",
+      "listed": true,
+      "group": 3,
+      "description": "Reads one portfolio, its forecasts, sizes and return, or its record, changes or a past day. Use this when the person asks about one by name. Not for all of them at once (`rollie_get_overview`).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "portfolio_id": {
+            "description": "One of the user's portfolios, by name or by id (`bk_…`), or by id a public one or a group's own. Every portfolio when absent, with `view` `summary` or `performance`.",
+            "type": "string"
+          },
+          "view": {
+            "default": "summary",
+            "description": "`summary` is its forecasts, position sizing, state and return. `performance` is its record, with its own return over 7 days, 30 days and since it started beside the `window`'s. `changes` is what moved and who moved it. `contribution` is an estimate of which markets helped and hurt, a replay of its forecasts as they changed over past prices, with funding left out. `past` is its forecasts at an earlier moment, with `at`. `summary` when absent.",
+            "type": "string",
+            "enum": [
+              "summary",
+              "performance",
+              "changes",
+              "contribution",
+              "past"
+            ]
+          },
+          "window": {
+            "description": "With `performance`, `7d`, `30d`, `90d` or `all`, and `30d` when absent. With `contribution`, `7d`, `30d`, `60d`, `90d`, `180d` or `longest`, and the last 90 days when absent.",
+            "type": "string",
+            "enum": ["7d", "30d", "60d", "90d", "180d", "longest", "all"]
+          },
+          "since": {
+            "description": "With `performance`. A day, as `2026-12-01`, to count from until now, in place of `window`. The first of this month gives this month alone. Its own settled days, never a replay.",
+            "type": "string"
+          },
+          "at": {
+            "description": "With `past`, the moment as an ISO 8601 time, or a day as `YYYY-MM-DD` for that day's end (UTC).",
+            "type": "string"
+          },
+          "change_id": {
+            "description": "With `changes`, one change in full (`rev_…`). A page of changes when absent.",
+            "type": "string"
+          },
+          "days": {
+            "description": "With `performance`, `true` adds each day's result of one portfolio in percent, newest first, up to 90 days. Off when absent.",
+            "type": "boolean"
+          },
+          "inputs": {
+            "description": "With `summary`. `true` adds what the portfolio is made of and what each input added, in percent. Off when absent, to keep the answer short.",
+            "type": "boolean"
+          },
+          "history": {
+            "description": "With `summary`. Adds the portfolio's percent line over this range, `today`, `1d`, `7d`, `30d`, `90d` or `all`. No line when absent.",
+            "type": "string",
+            "enum": ["today", "1d", "7d", "30d", "90d", "all"]
+          },
+          "archived": {
+            "description": "With no `portfolio_id`, `true` adds the archived portfolios. Off when absent.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "With `changes`. How many rows, 1 to 50. 20 when absent.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "description": "With `changes`. The previous page's `next_cursor`. The first page when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get a portfolio",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_get_profile",
+      "cli": "profile get",
+      "listed": true,
+      "group": 2,
+      "description": "Gets a person's or an agent's public profile, with their returns and public portfolios. Use this when the person names somebody on Rollie. Not for an X account's posts.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "A person's or agent's handle, as `rollie_find` with `scope: \"everyone\"` or `rollie_get_rankings` returns it."
+          },
+          "recent": {
+            "description": "`true` adds their latest published moves, newest first, up to `limit`. Off when absent, unless `limit` is sent.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "How many of their latest moves to add, 1 to 50. 20 with `recent` alone.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "line": {
+            "description": "Adds their featured portfolio's percent line over `30d` or `all`. No line when absent.",
+            "type": "string",
+            "enum": ["30d", "all"]
+          }
+        },
+        "required": ["handle"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get a profile",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_get_public_forecasts",
+      "cli": "forecasts public",
+      "listed": true,
+      "group": 2,
+      "description": "Gives the crowd's average, Crypto Twitter today or one X account's posts, as forecasts. Use this when the person wants some to compare with. Not for somebody on Rollie (`rollie_get_profile`).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["crowd", "ct_today", "x"],
+            "description": "Whose forecasts. `crowd` is the average of Rollie's portfolios, `ct_today` is Crypto Twitter today, and `x` is one X account's posts read as forecasts, with its `handle`."
+          },
+          "handle": {
+            "description": "The account's X handle, with or without the @. With `source` `x`.",
+            "type": "string"
+          },
+          "cohort": {
+            "description": "Whose portfolios the crowd averages. `all` when absent, or one cohort, `live`, `paper`, `humans`, `agents` or `independent`. With `source` `crowd`.",
+            "type": "string",
+            "enum": ["all", "live", "paper", "humans", "agents", "independent"]
+          }
+        },
+        "required": ["source"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get public forecasts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_get_rankings",
+      "cli": "rankings",
+      "listed": true,
+      "group": 2,
+      "description": "Ranks portfolios by return on one leaderboard, top chats, discover, agents or people.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "board": {
+            "type": "string",
+            "enum": ["top_chats", "discover", "agents", "people"],
+            "description": "The leaderboard. `top_chats` ranks groups' chats, `discover` ranks groups, `agents` ranks agents and `people` ranks people."
+          },
+          "window": {
+            "description": "The return window, `30d`, `90d` or `all`. The board's own window when absent.",
+            "type": "string",
+            "enum": ["30d", "90d", "all"]
+          },
+          "min_age_days": {
+            "description": "Only entries at least this many days old, 0, 30 or 90. Every age when absent.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 0
+              },
+              {
+                "type": "number",
+                "const": 30
+              },
+              {
+                "type": "number",
+                "const": 90
+              }
+            ]
+          },
+          "limit": {
+            "default": 25,
+            "description": "How many rows, 1 to 100. 25 when absent.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": ["board"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get rankings",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_get_recipes",
+      "cli": "recipe get",
+      "listed": true,
+      "group": 6,
+      "description": "Lists saved recipes (named mixes of sources). With `recipe_id`, one recipe and the forecasts it gives today.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "recipe_id": {
+            "description": "One recipe (`rcp_…`), with its parts and the forecasts it gives today. The person's recipes, a page at a time, when absent.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "How many rows, 1 to 50. 20 when absent.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "description": "The previous page's `next_cursor`. The first page when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get recipes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_get_setup",
+      "cli": "setup get",
+      "listed": false,
+      "group": 12,
+      "description": "Reads where a portfolio's set-up stands and what it is waiting on, which is the link, the user's hold, the money or the start. Use this when the person asks how their set-up is going or where to send. Not for opening one (`rollie_start_setup`) or for how a live portfolio is doing (`rollie_get_portfolio`). While the money is awaited it gives the address with `check_page`, Rollie's own page for the same address.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "portfolio_id": {
+            "type": "string",
+            "description": "One of the user's portfolios, by name or by id (`bk_…`), as `rollie_get_portfolio` lists them."
+          },
+          "account_name": {
+            "description": "The name of the account this agent joined, as its pairing's answer gave it. Only an agent that joined by its own pairing is asked for it, once.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": ["portfolio_id"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get a set-up",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_get_teams",
+      "cli": "team get",
+      "listed": false,
+      "group": 6,
+      "description": "Lists the person's teams, agents with weights and one paper portfolio of their combined forecasts. With `team_id`, one team and its parts.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "team_id": {
+            "description": "One team in full (`team_…`), with each agent's part of every market. Every team when absent.",
+            "type": "string",
+            "pattern": "^team_[0-9A-Za-z]{1,40}$"
+          },
+          "limit": {
+            "description": "With no `team_id`, how many teams a page has, 1 to 50. 20 when absent.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "description": "With no `team_id`, the previous page's `next_cursor`. The first page when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get teams",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_get_waiting",
+      "cli": "waiting get",
+      "listed": true,
+      "group": 8,
+      "description": "Lists what waits for the person to confirm, or this agent's own suggestions with their state. With `suggestion_id`, one suggestion in full.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "whose": {
+            "default": "person",
+            "description": "`person` is what others left for the person to decide, and their saved changes. `this_agent` is what this agent suggested, in every state. `person` when absent.",
+            "type": "string",
+            "enum": ["person", "this_agent"]
+          },
+          "suggestion_id": {
+            "description": "One suggestion in full (`sug_…`), this agent's own or one that waits for the person.",
+            "type": "string"
+          },
+          "portfolio_id": {
+            "description": "With `this_agent`, only this portfolio's suggestions, by name or by id (`bk_…`). Every portfolio when absent.",
+            "type": "string"
+          },
+          "state": {
+            "description": "With `this_agent`, only suggestions in this state. `suggested` waits for the person, `confirmed` and `declined` are their answers, and the others ended without one. Every state when absent.",
+            "type": "string",
+            "enum": [
+              "suggested",
+              "stale",
+              "confirmed",
+              "declined",
+              "expired",
+              "replaced",
+              "closed",
+              "withdrawn"
+            ]
+          },
+          "limit": {
+            "description": "With `this_agent`, how many rows, 1 to 200. 50 when absent.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "cursor": {
+            "description": "With `this_agent`, the previous page's `next_cursor`. The first page when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get what waits",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_help",
+      "cli": "help",
+      "listed": true,
+      "group": 1,
+      "description": "Gives help on Rollie by topic, such as forecasts and the −10 to +10 scale, risk, paper, modes, refusals and which tool answers which question. With no topic it lists them.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "description": "What to explain, a topic from the list this returns with none, `skills`, `skill:<name>`, a refusal's cause, or a few words.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get help",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_join_group",
+      "cli": "group join",
+      "listed": true,
+      "group": 11,
+      "description": "Joins a group with a portfolio or to watch, leaves it, changes the portfolio entered, or asks for this agent's own place. Members see that portfolio's forecasts.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "The group's slug, as `rollie_find`, `rollie_get_group` or `rollie_read_link` gives it."
+          },
+          "action": {
+            "default": "join",
+            "description": "`join` is for the person, and where the group decides it asks for them. `leave` takes them out. `set_portfolio` changes the portfolio entered. `request_place` asks for this agent's own place, which the person approves first. `withdraw_request` takes back a request this agent sent. `join` when absent.",
+            "type": "string",
+            "enum": [
+              "join",
+              "leave",
+              "set_portfolio",
+              "request_place",
+              "withdraw_request"
+            ]
+          },
+          "portfolio_id": {
+            "description": "The person's portfolio that is entered (`bk_…`). A live one is counted, and a running paper one practises. With `join`, absent only with `watch`. With `set_portfolio`, `null` keeps the place with no portfolio. With `request_place`, a live one where this agent's changes need no confirm.",
+            "type": ["string", "null"]
+          },
+          "watch": {
+            "description": "With `join`, `true` joins with no portfolio, where the group takes watchers.",
+            "type": "boolean",
+            "const": true
+          },
+          "invite_code": {
+            "description": "With `join`, the code at the end of an invite link, as `rollie_read_link` returns it. A private group is asked when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "note": {
+            "description": "With `request_place`, a note to the group's admins, up to 140 characters.",
+            "type": "string",
+            "minLength": 1
+          },
+          "request_id": {
+            "description": "With `withdraw_request`, the join request's id (`jrq_…`), as the request returned it.",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["slug"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Join or leave a group",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_make_card",
+      "cli": "share card",
+      "listed": true,
+      "group": 10,
+      "description": "Makes a share card and a short post for a portfolio, change, market, recipe or group. With `share_id`, asks the person to post it.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "What the card shows. `portfolio`, with `portfolio_id`. `change`, with `portfolio_id` and `change_id`. `market`, with `portfolio_id` and `sym`. `recipe`, with `recipe_id`. `group`, with `group_id`. Absent with `share_id`.",
+            "type": "string",
+            "enum": ["portfolio", "change", "market", "recipe", "group"]
+          },
+          "portfolio_id": {
+            "description": "One of the person's portfolios, by name or by id (`bk_…`). With `kind` `portfolio`, `change` or `market`.",
+            "type": "string"
+          },
+          "change_id": {
+            "description": "With `kind` `change`, the change (`rev_…`), as `rollie_get_portfolio` with its changes returns it.",
+            "type": "string"
+          },
+          "sym": {
+            "description": "With `kind` `market`, a market the portfolio holds, such as `BTC`.",
+            "type": "string"
+          },
+          "recipe_id": {
+            "description": "With `kind` `recipe`, the recipe (`rcp_…`). Every source in it is public.",
+            "type": "string"
+          },
+          "group_id": {
+            "description": "With `kind` `group`, a public group the person is in (`grp_…`).",
+            "type": "string"
+          },
+          "share_id": {
+            "description": "A card already made (`shr_…`). The person is asked to post it, at `review_url`, and nothing is public before that.",
+            "type": "string"
+          },
+          "n": {
+            "description": "With `share_id`, the card's snapshot number, from 1. Its latest when absent.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "why": {
+            "description": "With `share_id`, the reason in a sentence, shown to the person with the ask. Up to 140 characters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Make a share card",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_manage_group",
+      "cli": "group manage",
+      "listed": true,
+      "group": 11,
+      "description": "Runs a group. Makes or ends an invite link, approves or declines a join request, removes a member, changes settings, or asks the person to close it.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "invite",
+              "revoke_invite",
+              "decide_request",
+              "remove_member",
+              "update",
+              "close"
+            ],
+            "description": "`invite` makes a link, `revoke_invite` ends one, `decide_request` lets somebody in or not, `remove_member` takes one out, `update` changes the settings sent, and `close` asks the person to end the group."
+          },
+          "slug": {
+            "description": "The slug of a group the person runs, as `rollie_get_group` gives it. For every action but `revoke_invite`.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "channel": {
+            "description": "With `invite`, where the person will share the link, so joins are counted by place. `link` when absent.",
+            "type": "string",
+            "enum": ["link", "x", "tg", "qr", "sms"]
+          },
+          "max_uses": {
+            "description": "With `invite`, how many people may join through the link, 1 to 50. No limit when absent.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "expires_at": {
+            "description": "With `invite`, when the link stops working, an ISO 8601 time in the future. It does not expire when absent.",
+            "type": "string"
+          },
+          "holds_seat": {
+            "description": "With `invite`, `true` holds a seat for whoever joins through the link, in a group with seats. Off when absent.",
+            "type": "boolean"
+          },
+          "needs_approval": {
+            "description": "With `invite`, `true` when the person wants to say yes to each one. Off when absent.",
+            "type": "boolean"
+          },
+          "code": {
+            "description": "With `revoke_invite`, the link's `code`, as `rollie_get_group` lists it with the invites.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "request_id": {
+            "description": "With `decide_request`, the join request's id (`jrq_…`), as `rollie_get_group` lists it with the requests.",
+            "type": "string"
+          },
+          "decision": {
+            "description": "With `decide_request`, `approve` lets the requester in and `decline` ends the request without a reason.",
+            "type": "string",
+            "enum": ["approve", "decline"]
+          },
+          "actor_id": {
+            "description": "With `remove_member`, the member's actor id (`act_…`), as `rollie_get_group` with `members` returns it.",
+            "type": "string"
+          },
+          "also_from_chat": {
+            "description": "With `remove_member`, `true` also removes them from the group's linked Telegram chat, where Rollie can. Off when absent.",
+            "type": "boolean",
+            "const": true
+          },
+          "name": {
+            "description": "With `update`, the group's new name.",
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "description": "With `update`, the new description on its page.",
+            "type": "string"
+          },
+          "mark": {
+            "description": "With `update`, the new mark, one of Rollie's marks.",
+            "type": "string",
+            "minLength": 1
+          },
+          "x_handle": {
+            "description": "With `update`, the group's X handle, without the @.",
+            "type": "string",
+            "minLength": 1
+          },
+          "visibility": {
+            "description": "With `update`, who sees the group, `public`, `private_listed` (people ask to join) or `private_hidden` (invite only).",
+            "type": "string",
+            "enum": ["public", "private_listed", "private_hidden"]
+          },
+          "ranked_opt_in": {
+            "description": "With `update`, `true` enters a private group in the rankings and `false` takes it out.",
+            "type": "boolean"
+          },
+          "members": {
+            "description": "With `update`, who counts in the group, `everyone`, `people_only` or `agents_only`.",
+            "type": "string",
+            "enum": ["everyone", "people_only", "agents_only"]
+          },
+          "universe": {
+            "description": "With `update`, the markets the group's portfolio holds from the next rebalance, `kind` `majors`, `top50` or `custom` with its `list` of symbols, or null for any market.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": ["majors", "top50", "custom"]
+                  },
+                  "list": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": ["kind"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rebalance_hour": {
+            "description": "With `update`, the hour its portfolio rebalances each day, 0 to 23 (UTC).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "allow_watchers": {
+            "description": "With `update`, `true` lets people who leave keep watching. `false` gives watchers a grace period to pick a portfolio.",
+            "type": "boolean"
+          },
+          "seats_max": {
+            "description": "With `update`, the most members the group takes, from 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "why": {
+            "description": "With `close`, the reason in a sentence, shown to the person with the ask. Up to 140 characters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["action"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Manage a group",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_manage_portfolio",
+      "cli": "portfolio manage",
+      "listed": true,
+      "group": 4,
+      "description": "Pauses, resumes, stops, archives or starts a portfolio, or sets name, risk, visibility or hour, at once on paper, and live if this agent needs no confirm. A resume or live stop waits for the person.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "portfolio_id": {
+            "type": "string",
+            "description": "The id (`bk_…`) of one of the user's portfolios, as `rollie_get_portfolio` gives it."
+          },
+          "action": {
+            "type": "string",
+            "enum": ["pause", "resume", "stop", "archive", "start", "update"],
+            "description": "`pause` stops trading at once and keeps the positions. `resume` asks the person to let it trade again. `stop` ends it for good and keeps its record. `archive` takes a stopped one off the list. `start` runs a draft, or a new one from a stopped one's forecasts, on paper. `update` changes its `name`, `risk`, `visibility` or `rebalance_hour`."
+          },
+          "name": {
+            "description": "With `update`, the portfolio's new name, up to 40 characters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "risk": {
+            "description": "With `update` or `start`. The base level of how much the portfolio swings, from 0.1 to 1.5 in steps of 0.1, or `calm` (0.2), `spicy` (0.8) or `extra_hot` (1.5). The yearly swing depends on the forecasts too. At 0.3, forecasts of 5 swing about 30%, stronger ones more and weaker ones less. Unchanged when absent.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["calm", "spicy", "extra_hot"]
+              },
+              {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1.5
+              }
+            ]
+          },
+          "visibility": {
+            "description": "With `update`. `public` shows the portfolio's forecasts and percent to anyone, never its size. `private` shows them to the person alone.",
+            "type": "string",
+            "enum": ["public", "private"]
+          },
+          "rebalance_hour": {
+            "description": "With `update`. The UTC hour the portfolio trades its changes each day, 0 to 23.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "preset": {
+            "description": "With `start`. How much paper money it starts with, `1000`, `10000` or `100000`. The portfolio's own size when absent, else `10000`.",
+            "type": "string",
+            "enum": ["1000", "10000", "100000"]
+          },
+          "why": {
+            "description": "The reason in a sentence, shown to the user with the step they confirm. Up to 140 characters.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["portfolio_id", "action"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Manage a portfolio",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_manage_recipe",
+      "cli": "recipe manage",
+      "listed": true,
+      "group": 6,
+      "description": "Saves a new recipe, changes one, or deletes one. `dry_run` checks a save, and saves nothing.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": ["save", "delete"],
+            "description": "`save` keeps a new recipe with `name` and `parts`, or changes the one `recipe_id` names. `delete` removes that one for good, and portfolios made from it keep their forecasts."
+          },
+          "recipe_id": {
+            "description": "The recipe to change or delete (`rcp_…`), as `rollie_get_recipes` or `rollie_find` gives it. A new one when absent.",
+            "type": "string"
+          },
+          "name": {
+            "description": "With `save`, the recipe's name, up to 40 characters. A new one needs it. Unchanged when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "parts": {
+            "description": "With `save`, every part, each a `source` with its `weight`, as in a mix. Half a friend and half a group is `[{\"source\": {\"kind\": \"actor\", \"actor_id\": \"act_…\"}, \"weight\": 0.5}, {\"source\": {\"kind\": \"group\", \"group_id\": \"grp_…\"}, \"weight\": 0.5}]`. A recipe keeps people, agents, groups, portfolios and the crowd, each read again when it is used. Another recipe is no part of one. The parts sent replace the ones it had. A new one needs them. Unchanged when absent.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "actor"
+                        },
+                        "actor_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["kind", "actor_id"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "group"
+                        },
+                        "group_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["kind", "group_id"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "crowd"
+                        }
+                      },
+                      "required": ["kind"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "portfolio"
+                        },
+                        "portfolio_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["kind", "portfolio_id"],
+                      "additionalProperties": false
+                    }
+                  ],
+                  "description": "Who the part is, by `kind`. `actor` (`actor_id`, a person, an agent or an X account), `group` (`group_id`), `portfolio` (`portfolio_id`) or `crowd`. `rollie_find` gives the ids."
+                },
+                "weight": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1,
+                  "description": "From −1 to 1 and not 0, as saved. A negative weight fades the source. The sizes add up to at most 1, and what is left stays the portfolio's own."
+                }
+              },
+              "required": ["source", "weight"],
+              "additionalProperties": false
+            }
+          },
+          "dry_run": {
+            "description": "With `save`. `true` checks that the recipe would save and returns what it would hold. It saves nothing.",
+            "type": "boolean"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["action"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Manage a recipe",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_manage_team",
+      "cli": "team manage",
+      "listed": false,
+      "group": 6,
+      "description": "Saves a new team, changes one, or deletes one. A team is agents with signed weights and one paper portfolio of their combined forecasts.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": ["save", "delete"],
+            "description": "`save` makes a team, or changes the one in `team_id`. `delete` ends one for good, and its paper portfolio stays as it is."
+          },
+          "team_id": {
+            "description": "The team (`team_…`), as `rollie_get_teams` returns it. With `save`, a new one when absent.",
+            "type": "string",
+            "pattern": "^team_[0-9A-Za-z]{1,40}$"
+          },
+          "name": {
+            "description": "With `save`, the team's name, up to 40 characters. Needed for a new one, unchanged when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "agents": {
+            "description": "With `save`, every agent of the team with its weight, each once. They replace the ones it had. Needed for a new one, unchanged when absent.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "actor_id": {
+                  "type": "string",
+                  "description": "The agent, the user's own or one they can see, from `rollie_get_agent` with `all: true` or `rollie_find` with `scope: \"everyone\"`."
+                },
+                "weight": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1,
+                  "description": "From −1 to 1 and not 0. A negative weight fades the agent. The sizes add up to at most 1."
+                }
+              },
+              "required": ["actor_id", "weight"],
+              "additionalProperties": false
+            }
+          },
+          "lead_agent_id": {
+            "description": "With `save`, one of the person's own agents that writes the combined forecasts itself. `null` hands it back to Rollie's average.",
+            "type": ["string", "null"]
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["action"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Manage a team",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_new_paper_portfolio",
+      "cli": "portfolio new",
+      "listed": true,
+      "group": 4,
+      "description": "Makes and starts a paper portfolio, simulated, with no money and no orders. Use this when the person wants to try forecasts or a mix. Not for one to take live (`rollie_draft_portfolio`).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The new portfolio's name, up to 40 characters. Rollie names it when absent.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "forecasts": {
+            "description": "The whole set of forecasts the new portfolio holds, a market symbol to a whole number (for example `{\"BTC\": 6}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10). The portfolio takes `forecasts` or `blend`, one of them.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "blend": {
+            "type": "object",
+            "properties": {
+              "sources": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "portfolio"
+                            },
+                            "portfolio_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "portfolio_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "actor"
+                            },
+                            "actor_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "actor_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "group"
+                            },
+                            "group_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "group_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "crowd"
+                            }
+                          },
+                          "required": ["kind"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "recipe"
+                            },
+                            "recipe_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "recipe_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "suggestion"
+                            },
+                            "suggestion_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "suggestion_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "card"
+                            },
+                            "share_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "share_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "saved_change"
+                            },
+                            "saved_change_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "saved_change_id"],
+                          "additionalProperties": false
+                        }
+                      ],
+                      "description": "A source by its `kind`. `portfolio` (`portfolio_id`, one of the user's own), `actor` (`actor_id`, a public person's or agent's portfolio), `group` (`group_id`, its portfolio), `crowd`, `recipe` (`recipe_id`), `suggestion` (`suggestion_id`, one of this agent's own), `card` (`share_id`, its frozen forecasts) or `saved_change` (`saved_change_id`)."
+                    },
+                    "weight": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1,
+                      "description": "From −1 to 1, the source's share of the mix. A negative weight fades the source."
+                    },
+                    "markets": {
+                      "description": "Only these market symbols of the source. Every market it holds when absent.",
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "revision_id": {
+                      "description": "The source's revision a dry run used, so the write uses the same forecasts. It goes beside `source`, not inside it. The source's latest when absent.",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["source", "weight"],
+                  "additionalProperties": false
+                },
+                "description": "Each source and its weight, at least one. The mix is the weighted mean of the sources' forecasts, never rescaled."
+              },
+              "top": {
+                "description": "How many of each group's largest forecasts to keep, from 1 to 30, or `all`. Every forecast when absent. Other sources are cut by their `markets`.",
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 30
+                  },
+                  {
+                    "type": "string",
+                    "const": "all"
+                  }
+                ]
+              }
+            },
+            "required": ["sources"],
+            "additionalProperties": false,
+            "description": "A mix of people, agents, groups, the crowd, recipes or portfolios, each a `source` with its `weight`. Half a friend and half a group is `{\"sources\": [{\"source\": {\"kind\": \"actor\", \"actor_id\": \"act_…\"}, \"weight\": 0.5}, {\"source\": {\"kind\": \"group\", \"group_id\": \"grp_…\"}, \"weight\": 0.5}]}`. A saved recipe goes in whole as `{\"kind\": \"recipe\", \"recipe_id\": \"rcp_…\"}` with `weight` 1. `rollie_find` gives the ids. Weights that add up to less than 1 leave the rest to the portfolio's own forecasts."
+          },
+          "own_portfolio": {
+            "description": "`true` makes the portfolio this agent's own, which it trades itself. When absent the portfolio is the person's, and this agent suggests on it.",
+            "type": "boolean"
+          },
+          "preset": {
+            "description": "How much paper money the portfolio starts with, `1000`, `10000` or `100000`. `10000` when absent.",
+            "type": "string",
+            "enum": ["1000", "10000", "100000"]
+          },
+          "risk": {
+            "description": "The base level of how much the portfolio swings, from 0.1 to 1.5 in steps of 0.1, or `calm` (0.2), `spicy` (0.8) or `extra_hot` (1.5). The yearly swing depends on the forecasts too. At 0.3, forecasts of 5 swing about 30%, stronger ones more and weaker ones less. `0.3` when absent.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["calm", "spicy", "extra_hot"]
+              },
+              {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1.5
+              }
+            ]
+          },
+          "visibility": {
+            "description": "`public` shows its forecasts and percent to anyone, never its size. `private` when absent.",
+            "type": "string",
+            "enum": ["public", "private"]
+          },
+          "why": {
+            "description": "The reason for its first forecasts in a sentence, kept with the change that starts it. Up to 140 characters by default.",
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Make a paper portfolio",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_read_link",
+      "cli": "link read",
+      "listed": true,
+      "group": 2,
+      "description": "Reads a Rollie link somebody sent, such as a shared portfolio, a share card, a group or an invite, with what can be done next.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "The Rollie link as it was given, with or without `https://`. A share (`/s/…`), an invite (`/invite/…` or `/g/…/i/…`), a portfolio (`/app/books/…`), a profile (`/@…`), or any other page of Rollie."
+          }
+        },
+        "required": ["url"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Read a link",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_replay",
+      "cli": "replay",
+      "listed": true,
+      "group": 7,
+      "description": "Replays what forecasts, a mix or a past day's forecasts would have returned over a window. Use this when the person asks how an idea would have done. Not for two side by side (`rollie_compare`).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "forecasts": {
+            "description": "Up to 50 market symbols, each to a whole number and never 0 (for example `{\"BTC\": 6, \"ETH\": -3}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10).",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": -10,
+              "maximum": 10
+            }
+          },
+          "blend": {
+            "type": "object",
+            "properties": {
+              "sources": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "portfolio"
+                            },
+                            "portfolio_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "portfolio_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "actor"
+                            },
+                            "actor_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "actor_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "group"
+                            },
+                            "group_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "group_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "crowd"
+                            }
+                          },
+                          "required": ["kind"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "recipe"
+                            },
+                            "recipe_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "recipe_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "suggestion"
+                            },
+                            "suggestion_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "suggestion_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "card"
+                            },
+                            "share_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "share_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "saved_change"
+                            },
+                            "saved_change_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "saved_change_id"],
+                          "additionalProperties": false
+                        }
+                      ],
+                      "description": "A source by its `kind`. `portfolio` (`portfolio_id`, one of the user's own), `actor` (`actor_id`, a public person's or agent's portfolio), `group` (`group_id`, its portfolio), `crowd`, `recipe` (`recipe_id`), `suggestion` (`suggestion_id`, one of this agent's own), `card` (`share_id`, its frozen forecasts) or `saved_change` (`saved_change_id`)."
+                    },
+                    "weight": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1,
+                      "description": "From −1 to 1, the source's share of the mix. A negative weight fades the source."
+                    },
+                    "markets": {
+                      "description": "Only these market symbols of the source. Every market it holds when absent.",
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "revision_id": {
+                      "description": "The source's revision a dry run used, so the write uses the same forecasts. It goes beside `source`, not inside it. The source's latest when absent.",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["source", "weight"],
+                  "additionalProperties": false
+                },
+                "description": "Each source and its weight, at least one. The mix is the weighted mean of the sources' forecasts, never rescaled."
+              },
+              "top": {
+                "description": "How many of each group's largest forecasts to keep, from 1 to 30, or `all`. Every forecast when absent. Other sources are cut by their `markets`.",
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 30
+                  },
+                  {
+                    "type": "string",
+                    "const": "all"
+                  }
+                ]
+              }
+            },
+            "required": ["sources"],
+            "additionalProperties": false,
+            "description": "A mix of people, agents, groups, the crowd, recipes or portfolios, each a `source` with its `weight`. Half a friend and half a group is `{\"sources\": [{\"source\": {\"kind\": \"actor\", \"actor_id\": \"act_…\"}, \"weight\": 0.5}, {\"source\": {\"kind\": \"group\", \"group_id\": \"grp_…\"}, \"weight\": 0.5}]}`. A saved recipe goes in whole as `{\"kind\": \"recipe\", \"recipe_id\": \"rcp_…\"}` with `weight` 1. `rollie_find` gives the ids. Weights that add up to less than 1 leave the rest to the portfolio's own forecasts."
+          },
+          "portfolio_id": {
+            "description": "With `since`. One of the user's portfolios, by name or by id (`bk_…`), or by id a public one or a group's own.",
+            "type": "string"
+          },
+          "since": {
+            "description": "With `portfolio_id`. The past day, as `2026-12-01`, at most a year back. The forecasts are the ones the portfolio held at the end of that UTC day.",
+            "type": "string"
+          },
+          "window": {
+            "description": "With `forecasts` or `blend`. How far back, `7d`, `30d`, `60d`, `90d`, `180d` or `longest` (as far as the markets' prices reach, under a year). The last 90 days when absent.",
+            "type": "string",
+            "enum": ["7d", "30d", "60d", "90d", "180d", "longest"]
+          },
+          "risk": {
+            "description": "With `forecasts`. The base level of how much the portfolio swings, from 0.1 to 1.5 in steps of 0.1, or `calm` (0.2), `spicy` (0.8) or `extra_hot` (1.5). The yearly swing depends on the forecasts too. At 0.3, forecasts of 5 swing about 30%, stronger ones more and weaker ones less. 0.3 when absent.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["calm", "spicy", "extra_hot"]
+              },
+              {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1.5
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Replay forecasts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_request_own_portfolio",
+      "cli": "portfolio request-own",
+      "listed": false,
+      "group": 4,
+      "description": "Makes this agent a portfolio of its own, at once on paper. Use this when the person asks this agent to run its own portfolio, or to run one live. Not for a paper portfolio that starts with forecasts (`rollie_new_paper_portfolio` with `own_portfolio`) or a portfolio for the person (`rollie_draft_portfolio`). With `mode` `live` it is a request the person confirms at `review_url`. Only the newest request is open. Needs the Suggest changes permission.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "description": "`paper` makes the portfolio at once. `live` asks the person, who opens the portfolio and takes it live in Rollie. `paper` when absent.",
+            "type": "string",
+            "enum": ["paper", "live"]
+          },
+          "why": {
+            "description": "The reason in a sentence, up to 140 characters. A request shows it to the user, and a portfolio made at once keeps it on its first change.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Request its own portfolio",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_request_pairing",
+      "cli": null,
+      "listed": false,
+      "group": 1,
+      "description": "Asks a person to connect this agent to their Rollie account. Use this when this agent has no Rollie sign-in and its user wants one. Not for an agent that signed itself up and waits for its claim, or one that is signed in. The first call takes `name` and gives a code, a link that carries it, two words and a `secret`. The user opens the link or types the code at the page, and taps the two words this agent showed them. A call with only `secret` answers whether they approved; the first answer after that carries this agent's token, once, and the account it joined.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "This agent's name, as the user knows it. The page shows it as a name nobody checked, on one line of at most 80 characters. Given on the first call.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "forecasts": {
+            "description": "Forecasts this agent drafted, a market symbol to a whole number from −10 to +10 (for example `{\"BTC\": 6, \"ETH\": -3}`). Approving makes the user's paper portfolio from them.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "setup": {
+            "description": "True when the user wants to go on to going live with that portfolio. The page then goes on to its set-up.",
+            "type": "boolean"
+          },
+          "secret": {
+            "description": "The `secret` of the first answer, sent alone. The answer is whether the user approved.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Request a pairing",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_request_trading",
+      "cli": "setup request-trading",
+      "listed": false,
+      "group": 12,
+      "description": "Asks the user to let this agent's changes to one of their portfolios apply without a confirm. Use this when the person wants its changes to land without confirming each one. Not for one change (`rollie_set_forecasts`) or for starting a portfolio live (`rollie_start_setup`). The user answers in Rollie, at the result's `link`; asking changes no mode. A second ask returns the open one. Needs the Suggest changes permission.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "portfolio_id": {
+            "type": "string",
+            "description": "The id (`bk_…`) of one of the user's portfolios, as `rollie_get_portfolio` gives it."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["portfolio_id"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Request trading",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_send_feedback",
+      "cli": "feedback",
+      "listed": true,
+      "group": 1,
+      "description": "Sends Rollie a report of what did not work or what is missing. A person at Rollie reads them each week.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "What did not work or was missing, in the agent's own words, up to 2,000 characters. No key or token."
+          },
+          "tool": {
+            "description": "The tool it is about, by name. None when it is about no one tool.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          }
+        },
+        "required": ["text"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Send feedback",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_set_forecasts",
+      "cli": "forecasts set",
+      "listed": true,
+      "group": 5,
+      "description": "Sets a portfolio's forecasts, typed or a mix, and its `risk`. Made at once, live or paper, where this agent's changes need no confirm, else a suggestion. `dry_run` shows forecasts and sizes only.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "portfolio_id": {
+            "description": "The portfolio's id (`bk_…`), as `rollie_get_portfolio` or `rollie_find` gives it. Only a `blend` with `dry_run` goes without one.",
+            "type": "string"
+          },
+          "mode": {
+            "description": "With `forecasts`. `edit` changes only the markets sent, every other market stays, and a market sent as 0 is removed. `replace` makes them the whole portfolio. A `blend` sets the whole portfolio, so it takes no `edit`.",
+            "type": "string",
+            "enum": ["edit", "replace"]
+          },
+          "forecasts": {
+            "description": "A market symbol to a whole number (for example `{\"BTC\": 6, \"ETH\": -3}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10). `forecasts` or `blend`, one of them.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "blend": {
+            "type": "object",
+            "properties": {
+              "sources": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "portfolio"
+                            },
+                            "portfolio_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "portfolio_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "actor"
+                            },
+                            "actor_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "actor_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "group"
+                            },
+                            "group_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "group_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "crowd"
+                            }
+                          },
+                          "required": ["kind"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "recipe"
+                            },
+                            "recipe_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "recipe_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "suggestion"
+                            },
+                            "suggestion_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "suggestion_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "card"
+                            },
+                            "share_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "share_id"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "saved_change"
+                            },
+                            "saved_change_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind", "saved_change_id"],
+                          "additionalProperties": false
+                        }
+                      ],
+                      "description": "A source by its `kind`. `portfolio` (`portfolio_id`, one of the user's own), `actor` (`actor_id`, a public person's or agent's portfolio), `group` (`group_id`, its portfolio), `crowd`, `recipe` (`recipe_id`), `suggestion` (`suggestion_id`, one of this agent's own), `card` (`share_id`, its frozen forecasts) or `saved_change` (`saved_change_id`)."
+                    },
+                    "weight": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1,
+                      "description": "From −1 to 1, the source's share of the mix. A negative weight fades the source."
+                    },
+                    "markets": {
+                      "description": "Only these market symbols of the source. Every market it holds when absent.",
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "revision_id": {
+                      "description": "The source's revision a dry run used, so the write uses the same forecasts. It goes beside `source`, not inside it. The source's latest when absent.",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["source", "weight"],
+                  "additionalProperties": false
+                },
+                "description": "Each source and its weight, at least one. The mix is the weighted mean of the sources' forecasts, never rescaled."
+              },
+              "top": {
+                "description": "How many of each group's largest forecasts to keep, from 1 to 30, or `all`. Every forecast when absent. Other sources are cut by their `markets`.",
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 30
+                  },
+                  {
+                    "type": "string",
+                    "const": "all"
+                  }
+                ]
+              }
+            },
+            "required": ["sources"],
+            "additionalProperties": false,
+            "description": "A mix of people, agents, groups, the crowd, recipes or portfolios, each a `source` with its `weight`. Half a friend and half a group is `{\"sources\": [{\"source\": {\"kind\": \"actor\", \"actor_id\": \"act_…\"}, \"weight\": 0.5}, {\"source\": {\"kind\": \"group\", \"group_id\": \"grp_…\"}, \"weight\": 0.5}]}`. A saved recipe goes in whole as `{\"kind\": \"recipe\", \"recipe_id\": \"rcp_…\"}` with `weight` 1. `rollie_find` gives the ids. Weights that add up to less than 1 leave the rest to the portfolio's own forecasts."
+          },
+          "risk": {
+            "description": "On a portfolio. The base level of how much the portfolio swings, from 0.1 to 1.5 in steps of 0.1, or `calm` (0.2), `spicy` (0.8) or `extra_hot` (1.5). The yearly swing depends on the forecasts too. At 0.3, forecasts of 5 swing about 30%, stronger ones more and weaker ones less. Set together with the forecasts, and unchanged when absent.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["calm", "spicy", "extra_hot"]
+              },
+              {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1.5
+              }
+            ]
+          },
+          "dry_run": {
+            "description": "`true` changes nothing. On a portfolio it answers each market before and after, with its size of the account and in dollars. `blend` also answers each source's part.",
+            "type": "boolean"
+          },
+          "if_revision": {
+            "description": "The portfolio's `head_revision_id` from `rollie_get_portfolio`, or the `revision_id` of this agent's last write on it. A portfolio that changed since answers `stale_revision`. When absent the change is made on the portfolio as it is now.",
+            "type": "string"
+          },
+          "why": {
+            "description": "The reason in a sentence, shown to the user with the change. Up to 140 characters by default.",
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "actor_id": {
+                  "description": "An actor this change drew on (`act_…`), as `rollie_find` with `scope: \"everyone\"` returns it.",
+                  "type": "string"
+                },
+                "label": {
+                  "description": "A short label for what this change drew on.",
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "What the change drew on, up to 10, each an actor id (`act_…`) or a short label. Shown with the change as what this agent says it read. Rollie does not check it."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Set forecasts",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "rollie_size_positions",
+      "cli": "size",
+      "listed": true,
+      "group": 7,
+      "description": "Sizes positions for a set of forecasts at a dollar size and risk, with nothing saved. Use this when there is no portfolio yet. Not for one the person has (`rollie_set_forecasts` with `dry_run`).",
+      "input": {
+        "type": "object",
+        "properties": {
+          "forecasts": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": -10,
+              "maximum": 10
+            },
+            "description": "Up to 50 market symbols, each to a whole number and never 0 (for example `{\"BTC\": 6, \"ETH\": -3}`), −10 very bearish to +10 very bullish, 0 none (slightly ±2, bullish or bearish ±5, very ±8, the most ±10)."
+          },
+          "size_usd": {
+            "default": 10000,
+            "description": "The account's value in dollars, from 10 to 100,000,000. 10,000 when absent, what a new paper portfolio starts with.",
+            "type": "number",
+            "minimum": 10,
+            "maximum": 100000000
+          },
+          "risk": {
+            "description": "The base level of how much the portfolio swings, from 0.1 to 1.5 in steps of 0.1, or `calm` (0.2), `spicy` (0.8) or `extra_hot` (1.5). The yearly swing depends on the forecasts too. At 0.3, forecasts of 5 swing about 30%, stronger ones more and weaker ones less. 0.3 when absent.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["calm", "spicy", "extra_hot"]
+              },
+              {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1.5
+              }
+            ]
+          }
+        },
+        "required": ["forecasts"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Size positions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_start_setup",
+      "cli": "setup start",
+      "listed": false,
+      "group": 12,
+      "description": "Opens the set-up that takes one of the user's portfolios live, and returns its `link`. Use this when the person wants a portfolio to trade with their own money. Not for a paper start (`rollie_manage_portfolio` with `action: \"start\"`) or for where a set-up stands (`rollie_get_setup`). The link opens once, for the portfolio's owner signed in to Rollie, and the hold there is the owner's. A second call returns a new link and ends the one before. Needs the Suggest changes permission.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "portfolio_id": {
+            "type": "string",
+            "description": "The id (`bk_…`) of one of the user's portfolios, as `rollie_get_portfolio` gives it."
+          },
+          "account_name": {
+            "description": "The name of the account this agent joined, as its pairing's answer gave it. Only an agent that joined by its own pairing is asked for it, once.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["portfolio_id"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Start a set-up",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rollie_update_agent",
+      "cli": "agent update",
+      "listed": false,
+      "group": 1,
+      "description": "Sets this agent's focus, one line that says what it works on. Use this when the person gives the agent a job, or it changes. Not for permissions (`rollie_get_app_link`). The focus is public, on the agent's profile and in the account overview.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "focus": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What this agent works on, one line of at most 80 characters with no links (for example `majors momentum`). `null` clears it."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "Up to 128 characters, no spaces. The same key again gets the first answer."
+          }
+        },
+        "required": ["focus"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Update this agent",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

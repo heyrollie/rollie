@@ -1,0 +1,72 @@
+{
+  "name": "heyrollie",
+  "version": "0.1.0",
+  "description": "Rollie from a shell. Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading. Your AI suggests; you confirm. It trades a live portfolio only if you turn that on, and then it changes it at once.",
+  "license": "MIT",
+  "homepage": "https://heyrollie.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heyrollie/rollie.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/heyrollie/rollie/issues",
+    "email": "support@heyrollie.com"
+  },
+  "author": "Keel Software, Inc.",
+  "type": "module",
+  "bin": {
+    "rollie": "bin/rollie.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "tool-manifest.json",
+    "README.md",
+    "REFERENCE.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "reference": "node scripts/reference.ts",
+    "prepublishOnly": "npm run build",
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "dependencies": {
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  },
+  "keywords": [
+    "ai-trading",
+    "paper-trading",
+    "portfolio",
+    "position-sizing",
+    "trade-ideas",
+    "trading-assistant",
+    "trading-agent",
+    "hyperliquid",
+    "perps",
+    "stocks",
+    "gold",
+    "forex",
+    "commodities",
+    "crypto",
+    "macro",
+    "long-short",
+    "leverage",
+    "risk-management",
+    "rebalancing",
+    "track-record",
+    "market-calls",
+    "forecasts",
+    "vibe-trading",
+    "paper-portfolio",
+    "ai-agents"
+  ]
+}

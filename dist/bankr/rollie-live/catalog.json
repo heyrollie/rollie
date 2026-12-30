@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "slug": "rollie-live",
+  "provider": "Rollie",
+  "providerUrl": "https://heyrollie.com",
+  "logo": "logo.svg",
+  "demo": {
+    "title": "rollie-live",
+    "language": "text",
+    "code": "# 1. Read where the set-up stands\nrollie_get_setup {...}\n# 2. After the user's yes: a single-use link; the user signs in and holds in Rollie\nrollie_start_setup {...}"
+  },
+  "setup": [
+    "Install the skill with the button below",
+    "Sign in to Rollie when the browser opens; the account is made there",
+    "On a live portfolio a change is a suggestion the user approves in Rollie, or is made at once where they set this agent's changes to need no confirm"
+  ],
+  "install": {
+    "type": "bankr",
+    "repoPath": "rollie-live",
+    "command": "install the rollie-live skill from https://github.com/BankrBot/skills/tree/main/rollie-live"
+  }
+}

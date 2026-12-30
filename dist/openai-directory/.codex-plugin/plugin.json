@@ -1,0 +1,70 @@
+{
+  "name": "rollie",
+  "version": "0.1.0",
+  "description": "Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading. Your AI suggests; you confirm. It cannot place an order, move money or take a portfolio live.",
+  "author": {
+    "name": "Keel Software, Inc.",
+    "email": "support@heyrollie.com",
+    "url": "https://heyrollie.com"
+  },
+  "homepage": "https://heyrollie.com",
+  "repository": "https://github.com/heyrollie/rollie",
+  "license": "MIT",
+  "keywords": [
+    "ai-trading",
+    "paper-trading",
+    "portfolio",
+    "position-sizing",
+    "trade-ideas",
+    "trading-assistant",
+    "trading-agent",
+    "hyperliquid",
+    "perps",
+    "stocks",
+    "gold",
+    "forex",
+    "commodities",
+    "crypto",
+    "macro",
+    "long-short",
+    "leverage",
+    "risk-management",
+    "rebalancing",
+    "track-record",
+    "market-calls",
+    "forecasts",
+    "vibe-trading",
+    "paper-portfolio",
+    "ai-agents"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Rollie: AI Trading Portfolio",
+    "shortDescription": "Position sizing, paper trading",
+    "longDescription": "Rollie turns what you think about the markets into one sized portfolio. Tell ChatGPT your trade ideas, and Rollie works out how much to hold of each, keeps the risk steady and rebalances when you change your mind.\n\nYou give each market a forecast: a rating from −10 (very bearish) to +10 (very bullish). Rollie does the position sizing.\n\nAsk ChatGPT things like:\n- How much should I put on each of my trade ideas?\n- Am I overexposed? Is this too much leverage?\n- How would my calls from the last 90 days have done?\n- Build my macro view as one portfolio, long and short\n- Give me your own forecasts and run them beside mine, and see who does better\n- Three people I follow disagree. Blend their calls into one portfolio\n- Rebalance now that I have changed my mind on BTC\n- Start a paper portfolio so I can practise without real money\n\nWith Rollie in ChatGPT you can:\n- Size positions for any set of forecasts at a dollar amount and a risk level\n- Start a paper portfolio, simulated at live prices, and change it by changing a number\n- Replay forecasts to see what they would have returned, and keep a record of your calls\n- Compare two portfolios, such as yours and your AI agent's, or yours and a public one\n- Read your portfolios: sizes, returns, what changed and what waits for you to confirm\n- Follow people and groups, and see where their forecasts differ from yours\n- Make a share card for a portfolio or a change\n\nMarkets: stocks, indices, gold and other commodities, forex and crypto, as perpetual futures on Hyperliquid, long and short, including outside regular market hours.\n\nIf you run an AI trading agent, Rollie is its sizing and risk layer: the agent rates markets, Rollie turns the ratings into positions, and you decide what it may change.\n\nRollie in ChatGPT reads your portfolios, tests forecasts on a simulated paper portfolio and suggests changes. It does not place trades, submit orders, move funds or connect wallets, and no order executes inside ChatGPT. A change to a portfolio that holds real money is confirmed by you in the Rollie app, outside ChatGPT. Paper portfolios are simulated at live prices and put no capital at risk. Using Rollie requires a Rollie account. Nothing here is financial advice; trading perpetual futures carries a substantial risk of loss.",
+    "developerName": "Keel Software, Inc.",
+    "category": "Finance",
+    "capabilities": [
+      "Read your portfolios and their forecasts",
+      "Make and change simulated paper portfolios",
+      "Suggest changes you confirm in Rollie",
+      "Mix people, agents and groups into one set of forecasts",
+      "Replay forecasts over past market data",
+      "Read and run groups"
+    ],
+    "brandColor": "#1C1838",
+    "brandColorDark": "#F6D35A",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "websiteURL": "https://heyrollie.com",
+    "supportURL": "https://heyrollie.com/support",
+    "privacyPolicyURL": "https://heyrollie.com/privacy",
+    "termsOfServiceURL": "https://heyrollie.com/terms",
+    "defaultPrompt": [
+      "I'm bullish gold and Nvidia and bearish ETH. Start a Rollie paper portfolio with those forecasts.",
+      "How much should I put on each of my trade ideas?",
+      "How would my Rollie forecasts have done over the last 90 days?"
+    ]
+  }
+}

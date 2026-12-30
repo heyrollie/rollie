@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rollie",
+  "version": "0.1.0",
+  "description": "Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading. Your AI suggests; you confirm. It trades a live portfolio only if you turn that on, and then it changes it at once.",
+  "author": {
+    "name": "Keel Software, Inc.",
+    "email": "support@heyrollie.com",
+    "url": "https://heyrollie.com"
+  },
+  "homepage": "https://heyrollie.com",
+  "repository": "https://github.com/heyrollie/rollie",
+  "license": "MIT",
+  "keywords": [
+    "ai-trading",
+    "paper-trading",
+    "portfolio",
+    "position-sizing",
+    "trade-ideas",
+    "trading-assistant",
+    "trading-agent",
+    "hyperliquid",
+    "perps",
+    "stocks",
+    "gold",
+    "forex",
+    "commodities",
+    "crypto",
+    "macro",
+    "long-short",
+    "leverage",
+    "risk-management",
+    "rebalancing",
+    "track-record",
+    "market-calls",
+    "forecasts",
+    "vibe-trading",
+    "paper-portfolio",
+    "ai-agents"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "rollie": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

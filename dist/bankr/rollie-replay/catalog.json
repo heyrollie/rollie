@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "slug": "rollie-replay",
+  "provider": "Rollie",
+  "providerUrl": "https://heyrollie.com",
+  "logo": "logo.svg",
+  "demo": {
+    "title": "rollie-replay",
+    "language": "text",
+    "code": "# Reads only: how these forecasts would have done, and how big each position would be\nrollie_replay {\"forecasts\": {\"BTC\": 6, \"ETH\": -3}}\nrollie_size_positions {\"forecasts\": {\"BTC\": 6, \"ETH\": -3}}"
+  },
+  "setup": [
+    "Install the skill with the button below",
+    "Sign in to Rollie when the browser opens; the account is made there",
+    "On a live portfolio a change is a suggestion the user approves in Rollie, or is made at once where they set this agent's changes to need no confirm"
+  ],
+  "install": {
+    "type": "bankr",
+    "repoPath": "rollie-replay",
+    "command": "install the rollie-replay skill from https://github.com/BankrBot/skills/tree/main/rollie-replay"
+  }
+}

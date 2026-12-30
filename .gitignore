@@ -1,0 +1,4 @@
+# The root .gitignore ignores every dist/. The kit's is generated and committed; the CLI's is a build.
+!/dist/
+/cli/dist/
+__pycache__/

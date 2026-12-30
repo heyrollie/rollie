@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "slug": "rollie-portfolios",
+  "provider": "Rollie",
+  "providerUrl": "https://heyrollie.com",
+  "logo": "logo.svg",
+  "demo": {
+    "title": "rollie-portfolios",
+    "language": "text",
+    "code": "# 1. Read the account\nrollie_get_overview {}\n# 2. Read one portfolio\nrollie_get_portfolio {\"portfolio_id\": \"<portfolio>\"}\n# 3. After the user's yes: made at once where this agent's changes need no confirm, live or paper, else a suggestion with its link\nrollie_set_forecasts {\"portfolio_id\": \"<portfolio>\", \"mode\": \"edit\", \"forecasts\": {\"BTC\": 6}}"
+  },
+  "setup": [
+    "Install the skill with the button below",
+    "Sign in to Rollie when the browser opens; the account is made there",
+    "On a live portfolio a change is a suggestion the user approves in Rollie, or is made at once where they set this agent's changes to need no confirm"
+  ],
+  "install": {
+    "type": "bankr",
+    "repoPath": "rollie-portfolios",
+    "command": "install the rollie-portfolios skill from https://github.com/BankrBot/skills/tree/main/rollie-portfolios"
+  }
+}

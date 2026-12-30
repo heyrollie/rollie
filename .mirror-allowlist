@@ -1,0 +1,47 @@
+# The only paths published to github.com/heyrollie/rollie. This repo is a copy of a folder in Rollie's own source
+# tree: the copy takes exactly the files that match a line below, and a check then reads the copied tree against
+# this list again. A new kind of public file needs a line here.
+#
+# Python fnmatch globs, case-sensitive, matched against paths relative to the repo root.
+.mirror-allowlist
+.gitignore
+VERSION
+LICENSE
+README.md
+AGENTS.md
+SECURITY.md
+CONTRIBUTING.md
+CHANGELOG.md
+GEMINI.md
+gemini-extension.json
+server.json
+glama.json
+.claude-plugin/marketplace.json
+assets/rollie-icon.svg
+templates/daily-brief.md
+skills/*/SKILL.md
+dist/*/.claude-plugin/plugin.json
+dist/*/.codex-plugin/plugin.json
+dist/*/.cursor-plugin/plugin.json
+dist/*/.mcp.json
+dist/*/mcp.json
+dist/*/plugin.json
+dist/*/gemini-extension.json
+dist/*/catalog.json
+dist/*/logo.svg
+dist/openai-directory/assets/icon.png
+dist/*/README.md
+dist/*/GEMINI.md
+dist/*/daily-brief.md
+dist/*/SKILL.md
+dist/*/rules/*.mdc
+cli/package.json
+cli/tsconfig.json
+cli/README.md
+cli/LICENSE
+cli/REFERENCE.md
+cli/bin/rollie.cjs
+cli/tool-manifest.json
+cli/scripts/*.ts
+cli/src/*.ts
+cli/test/*.ts
