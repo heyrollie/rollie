@@ -5,13 +5,13 @@
     "email": "support@heyrollie.com",
     "url": "https://heyrollie.com"
   },
-  "description": "Rollie: AI Trading Portfolio. Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading.",
+  "description": "Rollie: AI Trading Portfolio. Turn your trade ideas into one sized portfolio and test it. Position sizing, risk and replays for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading.",
   "plugins": [
     {
       "name": "rollie",
       "source": "./dist/rollie",
       "description": "Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading. It trades a live portfolio only if you turn that on, and then it changes it at once.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "finance",
       "tags": [
         "ai-trading",

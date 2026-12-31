@@ -14,13 +14,13 @@ You give each market a forecast: a rating from −10 (very bearish) to +10 (very
 
 ## Two ways to connect
 
-| Address                            | For                                                                      | On a live portfolio                                                                                                                                                                                                                                         |
-| ---------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `https://heyrollie.com/mcp`        | Chat apps and app directories                                            | It only suggests, whoever calls it, an agent with a Rollie key included. You confirm each change in Rollie. It cannot place an order, move money or take a portfolio live                                                                                   |
-| `https://heyrollie.com/mcp/direct` | A tool or runtime you set up yourself, with a Rollie key or your sign-in | It changes the portfolio at once, with real money, where you have held in Rollie to let that agent's changes to it apply with no confirm. On any other it suggests. It also has the steps that take a portfolio live, and you hold in Rollie to finish them |
+| Address                            | For                                                                      | On a live portfolio                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `https://heyrollie.com/mcp`        | Chat apps and app directories                                            | It reads it and never changes it, whoever calls it, an agent with a Rollie key included. Here an agent sizes positions, replays forecasts and works on paper portfolios only. It cannot place an order, move money or change a live portfolio, not even as a suggestion. You change a live portfolio yourself, in Rollie |
+| `https://heyrollie.com/mcp/direct` | A tool or runtime you set up yourself, with a Rollie key or your sign-in | It changes the portfolio at once, with real money, where you have held in Rollie to let that agent's changes to it apply with no confirm. On any other it suggests. It also has the steps that take a portfolio live, and you hold in Rollie to finish them                                                              |
 
-A chat app only suggests at either address. At both, a paper portfolio is simulated, and new forecasts are made at once
-where that agent's changes need no confirm.
+A chat app gets the first row's tools at either address: it reads a live portfolio and changes paper ones only. At
+both addresses a paper portfolio is simulated.
 
 ## Skills
 

@@ -2,58 +2,53 @@
 
 Needs a Rollie account. Sign in on the page that opens when you connect.
 
-Rollie turns what you think about the markets into one sized portfolio. Tell Claude your trade ideas, and Rollie works out how much to hold of each, keeps the risk steady and rebalances when you change your mind.
+Rollie is a sizing and testing tool for your own trade ideas. You give each market a forecast, a rating from −10 (very bearish) to +10 (very bullish), and Rollie works out the position sizes.
 
-You give each market a forecast: a rating from −10 (very bearish) to +10 (very bullish). Rollie does the position sizing.
+What you can do with Rollie in Claude:
+- Compose: turn your trade ideas into forecasts, or mix the forecasts of people and groups you follow into one set
+- Size: see how big each position would be at a dollar amount and a risk level, and how much of the risk each one carries
+- Replay: run the forecasts over past market data to see what they would have returned
+- Compare: set two portfolios, or two sets of forecasts, side by side
+- Run on paper: start a simulated paper portfolio and change it by changing a number
+- Read the crowd: the average forecasts and the rankings across Rollie, as data
 
 Ask Claude things like:
 - How much should I put on each of my trade ideas?
-- Am I overexposed? Is this too much leverage?
+- Am I overexposed? How much of the risk does each position carry?
 - How would my calls from the last 90 days have done?
-- Build my macro view as one portfolio, long and short
-- Give me your own forecasts and run them beside mine, and see who does better
-- Three people I follow disagree. Blend their calls into one portfolio
-- Rebalance now that I have changed my mind on BTC
-- Start a paper portfolio so I can practise without real money
+- Build my macro view as one paper portfolio, long and short
+- Three people I follow disagree. Blend their calls into one paper portfolio
+- Start a paper portfolio so I can practise
 
-With Rollie in Claude you can:
-- Size positions for any set of forecasts at a dollar amount and a risk level
-- Start a paper portfolio, simulated at live prices, and change it by changing a number
-- Replay forecasts to see what they would have returned, and keep a record of your calls
-- Compare two portfolios, such as yours and your AI agent's, or yours and a public one
-- Read your portfolios: sizes, returns, what changed and what waits for you to confirm
-- Follow people and groups, and see where their forecasts differ from yours
-- Make a share card for a portfolio or a change
+Markets: stocks, indices, gold and other commodities, forex and crypto. The markets and their data come from Hyperliquid.
 
-Markets: stocks, indices, gold and other commodities, forex and crypto, as perpetual futures on Hyperliquid, long and short, including outside regular market hours.
+Rollie here is a research and paper trading tool: it sizes a portfolio from your own forecasts, replays it over past markets and runs it on paper. It cannot place an order, move money or connect an account, and it changes nothing that holds real money.
 
-If you run an AI trading agent, Rollie is its sizing and risk layer: the agent rates markets, Rollie turns the ratings into positions, and you decide what it may change.
-
-Claude can't place an order, move money or take a portfolio live. On a portfolio that holds real money it leaves a suggestion, and you confirm it in the Rollie app. Paper portfolios are simulated.
-
-Nothing here is financial advice; trading perpetual futures carries a substantial risk of loss.
+The crowd's forecasts and rankings are data, not recommendations. Nothing here is financial advice; trading perpetual futures carries a substantial risk of loss.
 
 ## Use it
 
 Add Rollie from the Claude directory, then connect it and sign in with your Rollie account on the page that opens. Then ask Claude, for example:
 
+- I'm bullish gold and Nvidia and bearish ETH. How big should each position be in a Rollie portfolio of 10,000 dollars?
+- How would being bullish gold and Nvidia and bearish ETH have done over the last 90 days? Replay it on Rollie.
 - I'm bullish gold and Nvidia and bearish ETH. Start a Rollie paper portfolio with those forecasts.
-- How much should I put on each of my trade ideas?
-- How would my Rollie forecasts have done over the last 90 days?
+
+Each of the three works on a new account: it sizes, replays or starts a simulated portfolio from the forecasts in the question.
 
 ## What you need
 
-A Rollie account. People without one create it on the sign-in page that opens when they connect. No exchange account is needed for a paper portfolio.
+A Rollie account. People without one create it on the sign-in page that opens when they connect. No exchange account is needed, and no money.
 
 ## What is in the plugin
 
 Five skills that teach Claude how to work with Rollie. They are instructions only:
 
-- rollie-start: First steps: look around, start on paper or replay a few forecasts
-- rollie-portfolios: Read portfolios, set or suggest forecasts and risk, make a paper portfolio
-- rollie-blend: Mix people, agents, groups and recipes; fade a source
-- rollie-groups: Read a group, see who drives it, join it or run it
-- rollie-replay: How forecasts would have done, compared and sized
+- rollie-start: First steps: look around, size and replay a few forecasts, or start on paper
+- rollie-portfolios: Read your portfolios; test forecasts on a paper portfolio and change its forecasts and risk
+- rollie-blend: Research a mix of people, agents, groups and recipes as one set of forecasts; fade a source
+- rollie-groups: Study a group: what it holds, who drives it, where it splits; join it with a paper portfolio
+- rollie-replay: Research how forecasts would have done over the past, compared and sized
 
 And Rollie's hosted connector. You sign in to it with your Rollie account. The plugin holds no key and runs nothing on your computer.
 
@@ -63,11 +58,10 @@ The plugin sends Rollie what you ask for, through Rollie's own server, the only 
 itself, holds no key and runs nothing on your computer.
 
 - **Reads.** Your portfolios, forecasts, settings and activity in Rollie, what other people made public there, and
-  market data and your live positions from Hyperliquid.
-- **Keeps.** Each change to a portfolio with any reason sent with it, and for a limited time a line for each call: the
-  tool, a short summary and when. Rollie does not receive your conversation.
-- **Cannot do.** It cannot place an order, move money or take a portfolio live. A paper portfolio is simulated, with no
-  money and no orders.
+  market data from Hyperliquid.
+- **Keeps.** Each change to a paper portfolio with any reason sent with it, and for a limited time a line for each
+  call: the tool, a short summary and when. Rollie does not receive your conversation.
+- **Cannot do.** It cannot place an order, move money or connect an account. A paper portfolio is simulated, with no money and no orders.
 
 ## Links
 

@@ -15,8 +15,8 @@ Six skills, one a folder, each sent as a pull request to Bankr's skills repo.
 | `rollie-replay` | How forecasts would have done, compared and sized |
 | `rollie-live` | Take a portfolio live, and what an agent may do on it |
 
-At this address your agent can change a live portfolio at once. That starts when you hold in Rollie to let its changes to that one portfolio apply with no confirm: new forecasts and risk then trade real money, and Rollie places the orders on your own account. On any other live portfolio a change is a suggestion with a link, and you confirm it in Rollie. This never covers withdrawing or taking another portfolio live. Rollie's connector in app directories never trades a live portfolio, it only suggests. Paper portfolios are simulated. Perpetual futures can lose all the money in the account.
+At this address your agent can change a live portfolio at once. That starts when you hold in Rollie to let its changes to that one portfolio apply with no confirm: new forecasts and risk then trade real money, and Rollie places the orders on your own account. On any other live portfolio a change is a suggestion with a link, and you confirm it in Rollie. This never covers withdrawing or taking another portfolio live. Rollie's connector in app directories never changes a live portfolio: it reads it, and works on paper portfolios only. Paper portfolios are simulated. Perpetual futures can lose all the money in the account.
 
-Version 0.1.0.
+Version 0.2.0.
 
 Nothing here is financial advice; trading perpetual futures carries a substantial risk of loss. Terms: https://heyrollie.com/terms. Privacy: https://heyrollie.com/privacy. Help: https://heyrollie.com/support or support@heyrollie.com.

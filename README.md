@@ -47,17 +47,17 @@ Needs a Rollie account; you sign in in the browser. The `rollie` command also ne
 | Hermes                       | `dist/hermes`                                                                                                                                                               |
 | OpenClaw                     | `dist/openclaw`                                                                                                                                                             |
 | Bankr                        | `dist/bankr`                                                                                                                                                                |
-| A shell                      | `npx heyrollie@0.1.0 login`, then approve the code in Rollie                                                                                                                |
+| A shell                      | `npx heyrollie@0.2.0 login`, then approve the code in Rollie                                                                                                                |
 
 ## Two ways to connect
 
-| Address                            | For                                                                      | On a live portfolio                                                                                                                                                                                                                                         |
-| ---------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `https://heyrollie.com/mcp`        | Chat apps and app directories                                            | It only suggests, whoever calls it, an agent with a Rollie key included. You confirm each change in Rollie. It cannot place an order, move money or take a portfolio live                                                                                   |
-| `https://heyrollie.com/mcp/direct` | A tool or runtime you set up yourself, with a Rollie key or your sign-in | It changes the portfolio at once, with real money, where you have held in Rollie to let that agent's changes to it apply with no confirm. On any other it suggests. It also has the steps that take a portfolio live, and you hold in Rollie to finish them |
+| Address                            | For                                                                      | On a live portfolio                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `https://heyrollie.com/mcp`        | Chat apps and app directories                                            | It reads it and never changes it, whoever calls it, an agent with a Rollie key included. Here an agent sizes positions, replays forecasts and works on paper portfolios only. It cannot place an order, move money or change a live portfolio, not even as a suggestion. You change a live portfolio yourself, in Rollie |
+| `https://heyrollie.com/mcp/direct` | A tool or runtime you set up yourself, with a Rollie key or your sign-in | It changes the portfolio at once, with real money, where you have held in Rollie to let that agent's changes to it apply with no confirm. On any other it suggests. It also has the steps that take a portfolio live, and you hold in Rollie to finish them                                                              |
 
-A chat app only suggests at either address. At both, a paper portfolio is simulated, and new forecasts are made at once
-where that agent's changes need no confirm.
+A chat app gets the first row's tools at either address: it reads a live portfolio and changes paper ones only. At
+both addresses a paper portfolio is simulated.
 
 <!-- rollie-kit:install:end -->
 
@@ -70,9 +70,10 @@ where that agent's changes need no confirm.
 - **Change one market, or all of it.** It edits one forecast, replaces the whole set, or looks first and changes nothing.
 - **Set the risk.** From 0.1 to 1.5, or `calm`, `spicy` and `extra_hot`. It is your main control over how much a
   portfolio swings.
-- **Change a live portfolio, or suggest.** From a chat app or the directory address, a change is always a suggestion you
-  confirm or decline in Rollie. At the direct address it is made at once on a portfolio where you have set that agent's
-  changes to need no confirm, and is a suggestion on any other.
+- **Change a live portfolio, or suggest.** At the direct address a change is made at once on a portfolio where you have
+  set that agent's changes to need no confirm, and is a suggestion on any other, which you confirm or decline in Rollie.
+  From a chat app or the directory address a live portfolio is read and never changed: an agent there sizes, replays
+  and works on paper portfolios only, and you change a live one yourself in Rollie.
 - **Answer from a replay.** How these forecasts would have done, how two portfolios compare, and what made or lost it.
 - **Mix and take apart.** It combines people, agents, groups and recipes, and says who drives the result.
 - **Keep up with you.** Your confirms, declines, changes and pauses reach it as events.
@@ -94,9 +95,9 @@ revoke it on Hyperliquid at any time.
 <!-- GENERATED by build_rollie_kit.py; edit it there, then re-run it -->
 
 ```
-npx heyrollie@0.1.0 login
-npx heyrollie@0.1.0 portfolio get
-npx heyrollie@0.1.0 doctor
+npx heyrollie@0.2.0 login
+npx heyrollie@0.2.0 portfolio get
+npx heyrollie@0.2.0 doctor
 ```
 
 <!-- rollie-kit:shell:end -->
@@ -122,7 +123,7 @@ wallet. For your own code, make a key in Rollie under
 
 ## Tools
 
-45 tools, 33 of them at both addresses. Each one's description is in
+45 tools, 27 of them at both addresses. Each one's description is in
 [the agent guide](https://heyrollie.com/agent.md).
 
 | Group                       | Tools                                                                                                                                                                                                                                           |
@@ -130,14 +131,14 @@ wallet. For your own code, make a key in Rollie under
 | Start and account           | `rollie_claim_status` (direct), `rollie_find`, `rollie_get_account`, `rollie_get_agent`, `rollie_get_app_link`, `rollie_get_overview`, `rollie_help`, `rollie_request_pairing` (direct), `rollie_send_feedback`, `rollie_update_agent` (direct) |
 | Markets and public reads    | `rollie_get_markets`, `rollie_get_profile`, `rollie_get_public_forecasts`, `rollie_get_rankings`, `rollie_read_link`                                                                                                                            |
 | Portfolios, read            | `rollie_get_activity`, `rollie_get_events` (direct), `rollie_get_portfolio`                                                                                                                                                                     |
-| Portfolios, make and manage | `rollie_draft_portfolio`, `rollie_manage_portfolio`, `rollie_new_paper_portfolio`, `rollie_request_own_portfolio` (direct)                                                                                                                      |
-| Forecasts and combining     | `rollie_copy_change`, `rollie_set_forecasts`                                                                                                                                                                                                    |
+| Portfolios, make and manage | `rollie_draft_portfolio` (direct), `rollie_manage_portfolio`, `rollie_new_paper_portfolio`, `rollie_request_own_portfolio` (direct)                                                                                                             |
+| Forecasts and combining     | `rollie_copy_change` (direct), `rollie_set_forecasts`                                                                                                                                                                                           |
 | Recipes and teams           | `rollie_get_recipes`, `rollie_get_teams` (direct), `rollie_manage_recipe`, `rollie_manage_team` (direct)                                                                                                                                        |
 | Quick computes              | `rollie_compare`, `rollie_replay`, `rollie_size_positions`                                                                                                                                                                                      |
-| Waiting for a yes           | `rollie_confirm_waiting` (direct), `rollie_decide_waiting`, `rollie_get_waiting`                                                                                                                                                                |
+| Waiting for a yes           | `rollie_confirm_waiting` (direct), `rollie_decide_waiting` (direct), `rollie_get_waiting` (direct)                                                                                                                                              |
 | Follows                     | `rollie_follow`, `rollie_get_follows`                                                                                                                                                                                                           |
 | Sharing                     | `rollie_make_card`                                                                                                                                                                                                                              |
-| Groups                      | `rollie_draft_group`, `rollie_get_group`, `rollie_join_group`, `rollie_manage_group`                                                                                                                                                            |
+| Groups                      | `rollie_draft_group` (direct), `rollie_get_group`, `rollie_join_group`, `rollie_manage_group` (direct)                                                                                                                                          |
 | Set-up to live              | `rollie_connect_account` (direct), `rollie_get_setup` (direct), `rollie_request_trading` (direct), `rollie_start_setup` (direct)                                                                                                                |
 
 <!-- rollie-kit:tools:end -->

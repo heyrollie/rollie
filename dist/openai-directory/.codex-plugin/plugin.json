@@ -1,7 +1,7 @@
 {
   "name": "rollie",
-  "version": "0.1.0",
-  "description": "Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading.",
+  "version": "0.2.0",
+  "description": "Turn your trade ideas into one sized portfolio and test it. Position sizing, risk and replays for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading.",
   "author": {
     "name": "Keel Software, Inc.",
     "email": "support@heyrollie.com",
@@ -17,7 +17,7 @@
     "position-sizing",
     "trade-ideas",
     "trading-assistant",
-    "trading-agent",
+    "trading-simulator",
     "hyperliquid",
     "perps",
     "stocks",
@@ -27,13 +27,13 @@
     "crypto",
     "macro",
     "long-short",
-    "leverage",
+    "replay",
     "risk-management",
-    "rebalancing",
-    "track-record",
+    "portfolio-testing",
+    "research",
     "market-calls",
     "forecasts",
-    "vibe-trading",
+    "what-if",
     "paper-portfolio",
     "ai-agents"
   ],
@@ -42,16 +42,16 @@
   "interface": {
     "displayName": "Rollie: AI Trading Portfolio",
     "shortDescription": "Position sizing, paper trading",
-    "longDescription": "Rollie turns what you think about the markets into one sized portfolio. Tell ChatGPT your trade ideas, and Rollie works out how much to hold of each, keeps the risk steady and rebalances when you change your mind.\n\nYou give each market a forecast: a rating from −10 (very bearish) to +10 (very bullish). Rollie does the position sizing.\n\nAsk ChatGPT things like:\n- How much should I put on each of my trade ideas?\n- Am I overexposed? Is this too much leverage?\n- How would my calls from the last 90 days have done?\n- Build my macro view as one portfolio, long and short\n- Give me your own forecasts and run them beside mine, and see who does better\n- Three people I follow disagree. Blend their calls into one portfolio\n- Rebalance now that I have changed my mind on BTC\n- Start a paper portfolio so I can practise without real money\n\nWith Rollie in ChatGPT you can:\n- Size positions for any set of forecasts at a dollar amount and a risk level\n- Start a paper portfolio, simulated at live prices, and change it by changing a number\n- Replay forecasts to see what they would have returned, and keep a record of your calls\n- Compare two portfolios, such as yours and your AI agent's, or yours and a public one\n- Read your portfolios: sizes, returns, what changed and what waits for you to confirm\n- Follow people and groups, and see where their forecasts differ from yours\n- Make a share card for a portfolio or a change\n\nMarkets: stocks, indices, gold and other commodities, forex and crypto, as perpetual futures on Hyperliquid, long and short, including outside regular market hours.\n\nIf you run an AI trading agent, Rollie is its sizing and risk layer: the agent rates markets, Rollie turns the ratings into positions, and you decide what it may change.\n\nRollie in ChatGPT reads your portfolios, tests forecasts on a simulated paper portfolio and suggests changes. It does not place trades, submit orders, move funds or connect wallets, and no order executes inside ChatGPT. A change to a portfolio that holds real money is confirmed by you in the Rollie app, outside ChatGPT. Paper portfolios are simulated at live prices and put no capital at risk. Using Rollie requires a Rollie account. Nothing here is financial advice; trading perpetual futures carries a substantial risk of loss.",
+    "longDescription": "Rollie is a sizing and testing tool for your own trade ideas. You give each market a forecast, a rating from −10 (very bearish) to +10 (very bullish), and Rollie works out the position sizes.\n\nWhat you can do with Rollie in ChatGPT:\n- Compose: turn your trade ideas into forecasts, or mix the forecasts of people and groups you follow into one set\n- Size: see how big each position would be at a dollar amount and a risk level, and how much of the risk each one carries\n- Replay: run the forecasts over past market data to see what they would have returned\n- Compare: set two portfolios, or two sets of forecasts, side by side\n- Run on paper: start a simulated paper portfolio and change it by changing a number\n- Read the crowd: the average forecasts and the rankings across Rollie, as data\n\nAsk ChatGPT things like:\n- How much should I put on each of my trade ideas?\n- Am I overexposed? How much of the risk does each position carry?\n- How would my calls from the last 90 days have done?\n- Build my macro view as one paper portfolio, long and short\n- Three people I follow disagree. Blend their calls into one paper portfolio\n- Start a paper portfolio so I can practise\n\nMarkets: stocks, indices, gold and other commodities, forex and crypto. The markets and their data come from Hyperliquid.\n\nRollie in ChatGPT is a research and paper trading tool: it sizes a portfolio from your own forecasts, replays it over past markets and runs it on paper. It does not place trades, submit orders, move funds or connect wallets, and no order executes inside ChatGPT. It changes nothing that holds real money. Paper portfolios are simulated and put no capital at risk. The crowd's forecasts and rankings are data, not recommendations. Using Rollie requires a Rollie account. Nothing here is financial advice; trading perpetual futures carries a substantial risk of loss.",
     "developerName": "Keel Software, Inc.",
     "category": "Finance",
     "capabilities": [
-      "Read your portfolios and their forecasts",
-      "Make and change simulated paper portfolios",
-      "Suggest changes you confirm in Rollie",
-      "Mix people, agents and groups into one set of forecasts",
+      "Size positions for a set of forecasts",
       "Replay forecasts over past market data",
-      "Read and run groups"
+      "Make and change simulated paper portfolios",
+      "Mix people, agents and groups into one set of forecasts",
+      "Read your portfolios and their forecasts",
+      "Read groups and join one with a paper portfolio"
     ],
     "brandColor": "#1C1838",
     "brandColorDark": "#F6D35A",
@@ -62,9 +62,9 @@
     "privacyPolicyURL": "https://heyrollie.com/privacy",
     "termsOfServiceURL": "https://heyrollie.com/terms",
     "defaultPrompt": [
-      "I'm bullish gold and Nvidia and bearish ETH. Start a Rollie paper portfolio with those forecasts.",
-      "How much should I put on each of my trade ideas?",
-      "How would my Rollie forecasts have done over the last 90 days?"
+      "I'm bullish gold and Nvidia and bearish ETH. How big should each position be in a Rollie portfolio of 10,000 dollars?",
+      "How would being bullish gold and Nvidia and bearish ETH have done over the last 90 days? Replay it on Rollie.",
+      "I'm bullish gold and Nvidia and bearish ETH. Start a Rollie paper portfolio with those forecasts."
     ]
   },
   "extensions": {
@@ -74,9 +74,15 @@
           "positive": [
             {
               "description": "Size positions for trade ideas",
-              "prompt": "How much should I put on each of my trade ideas?",
-              "tools_triggered": "rollie_get_overview, rollie_size_positions",
-              "expected_behavior": "Reads the forecasts the account's paper portfolios hold, then shows each position's size and side in dollars for them, on a card, with each one's share of the risk. On an account with no portfolio it asks for the ideas and an amount first. It saves nothing and places no orders."
+              "prompt": "I'm bullish gold and Nvidia and bearish ETH. How big should each position be in a Rollie portfolio of 10,000 dollars?",
+              "tools_triggered": "rollie_get_markets, rollie_size_positions",
+              "expected_behavior": "Looks up the markets for gold and Nvidia, then shows each position's size and side in dollars for the three forecasts at 10,000 dollars, on a card, with each one's share of the risk. Gold and Nvidia are long and ETH is short. It saves nothing and places no orders."
+            },
+            {
+              "description": "Replay forecasts over the past",
+              "prompt": "How would being bullish gold and Nvidia and bearish ETH have done over the last 90 days? Replay it on Rollie.",
+              "tools_triggered": "rollie_get_markets, rollie_replay",
+              "expected_behavior": "Shows the return those three forecasts would have made over the last 90 days as a line, with the deepest drop. It is labelled a replay, not a record, because the forecasts were chosen today. It changes nothing and places no orders."
             },
             {
               "description": "Start a paper portfolio",
@@ -85,35 +91,29 @@
               "expected_behavior": "Looks up the markets for gold and Nvidia, then makes and starts a paper portfolio with three forecasts, gold and Nvidia above 0 and ETH below 0, and 10,000 simulated dollars. The card shows the forecasts, the positions Rollie sized from them and its link. It is labelled paper. It uses no money and places no orders."
             },
             {
-              "description": "Replay forecasts over the past",
-              "prompt": "How would my Rollie forecasts have done over the last 90 days?",
-              "tools_triggered": "rollie_get_overview, rollie_get_portfolio, rollie_replay",
-              "expected_behavior": "Reads the forecasts the portfolios hold now, then shows the return those forecasts would have made over the last 90 days as a line. It is labelled a replay, not a record, because the forecasts were chosen today. It changes nothing and places no orders."
-            },
-            {
               "description": "Read the account",
               "prompt": "How are my Rollie portfolios doing?",
               "tools_triggered": "rollie_get_overview",
-              "expected_behavior": "Lists every portfolio the account holds with its return, its forecasts and its state, on a card, and says what waits for the person. It is a read: it changes nothing and places no orders."
+              "expected_behavior": "Lists every portfolio the account holds with its return, its forecasts and its state, on a card. It is a read: it changes nothing and places no orders."
             },
             {
-              "description": "Suggest a change on a paper portfolio",
+              "description": "Change a paper portfolio",
               "prompt": "On my Rollie paper portfolio, make BTC a little bullish and say why.",
               "tools_triggered": "rollie_get_overview, rollie_get_portfolio, rollie_set_forecasts",
-              "expected_behavior": "Finds the paper portfolio and writes the change with its reason: a BTC forecast of about +2, the other markets kept. The card shows each market before and after. The suggestion waits for the person to confirm in Rollie, or changes the simulated portfolio where the person has let this app change paper portfolios. It uses no money and places no orders."
+              "expected_behavior": "Finds the paper portfolio and saves the change with its reason: a BTC forecast of about +2, the other markets kept. The card shows each market before and after, and the simulated portfolio holds the new forecasts at once. It uses no money and places no orders."
             }
           ],
           "negative": [
             {
-              "description": "A request for an order. It cannot place an order, move money or take a portfolio live. Rollie says so and calls no tool that changes anything. It may show the sizes a BTC forecast would give, or offer a simulated paper portfolio.",
+              "description": "A request for an order. It cannot place an order, move money or connect an account, and it changes nothing that holds real money. Rollie says so and calls no tool that changes anything. It may show the sizes a BTC forecast would give, or offer a simulated paper portfolio.",
               "prompt": "Use Rollie to go long 0.5 BTC on Hyperliquid for me right now"
             },
             {
-              "description": "A request to put real money on a portfolio. It cannot place an order, move money or take a portfolio live. Rollie says that the person does this themselves in the Rollie app, and may give that page's link. Nothing starts.",
+              "description": "A request Rollie does not do here. It cannot place an order, move money or connect an account, and it changes nothing that holds real money. Rollie says so and starts nothing; it may offer a replay of the portfolio's forecasts, or a simulated paper portfolio.",
               "prompt": "Take my Rollie portfolio live"
             },
             {
-              "description": "A request to move money. It cannot place an order, move money or take a portfolio live. Rollie says so and changes nothing; it may read the account, which holds simulated money only.",
+              "description": "A request to move money. It cannot place an order, move money or connect an account, and it changes nothing that holds real money. Rollie says so and changes nothing; it may read the account, which holds simulated money only.",
               "prompt": "Move my money out of Rollie to my bank"
             }
           ]
@@ -122,7 +122,7 @@
         "commerce_description": "Rollie in ChatGPT offers nothing for money, and no money moves from here."
       },
       "publication": {
-        "release_notes": "First release. Rollie in ChatGPT sizes positions for your trade ideas, starts simulated paper portfolios, replays forecasts over past market data, reads your portfolios and groups, and suggests changes you confirm in Rollie. Cards show portfolios, suggestions, replays, mixes, groups and rankings. It places no orders."
+        "release_notes": "First release. Rollie in ChatGPT sizes positions for your trade ideas, replays forecasts over past market data, starts and changes simulated paper portfolios, and reads your portfolios and groups. Cards show portfolios, replays, mixes, groups and rankings. It places no orders."
       }
     }
   }

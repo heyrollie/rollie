@@ -1,6 +1,6 @@
 {
   "name": "heyrollie",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rollie from a shell. Turn your trade ideas into one sized portfolio. Position sizing, leverage and risk for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading. It trades a live portfolio only if you turn that on, and then it changes it at once.",
   "license": "MIT",
   "homepage": "https://heyrollie.com",

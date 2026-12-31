@@ -22,8 +22,9 @@ for secrets before it is published.
 ## What an agent can and can't do
 
 - A paper portfolio is simulated, with no money and no orders.
-- At `https://heyrollie.com/mcp`, the address in app directories, an agent only suggests on a portfolio with real money, a
-  Rollie key included. You confirm each change in Rollie.
+- At `https://heyrollie.com/mcp`, the address in app directories, an agent reads a portfolio with real money and cannot
+  change it, a Rollie key included: no order, no suggestion, no draft. It works on paper portfolios only there, and you
+  change a live one yourself in Rollie.
 - At `https://heyrollie.com/mcp/direct`, an agent changes a portfolio with real money at once where you have held in
   Rollie to let its changes to that portfolio apply with no confirm. On any other it suggests.
 - An agent can't withdraw from a portfolio's account that is yours. To cut an agent off, disconnect it in Rollie under

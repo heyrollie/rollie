@@ -349,7 +349,7 @@
     {
       "name": "rollie_copy_change",
       "cli": "forecasts copy",
-      "listed": true,
+      "listed": false,
       "group": 5,
       "description": "Copies or fades one published change. Use this when the person wants somebody's move. Made at once, live or paper, where this agent needs no confirm. Not for typed forecasts (`rollie_set_forecasts`).",
       "input": {
@@ -406,7 +406,7 @@
     {
       "name": "rollie_decide_waiting",
       "cli": "waiting decide",
-      "listed": true,
+      "listed": false,
       "group": 8,
       "description": "Withdraws this agent's suggestion, declines or hides another's, or discards a saved change. Use this when the person wants one gone. Nothing trades.",
       "input": {
@@ -449,7 +449,7 @@
     {
       "name": "rollie_draft_group",
       "cli": "group draft",
-      "listed": true,
+      "listed": false,
       "group": 11,
       "description": "Drafts a new group for the person to review and create in Rollie. Use this when the person wants to start a group.",
       "input": {
@@ -543,7 +543,7 @@
     {
       "name": "rollie_draft_portfolio",
       "cli": "portfolio draft",
-      "listed": true,
+      "listed": false,
       "group": 4,
       "description": "Drafts a portfolio for the person to review and take live in Rollie. Use this when they want a live one. Not for one on paper (`rollie_new_paper_portfolio`). Places no order.",
       "input": {
@@ -1543,7 +1543,7 @@
     {
       "name": "rollie_get_waiting",
       "cli": "waiting get",
-      "listed": true,
+      "listed": false,
       "group": 8,
       "description": "Lists what waits for the person to confirm, or this agent's own suggestions and their state. Use this when the person asks what is pending.",
       "input": {
@@ -1761,7 +1761,7 @@
     {
       "name": "rollie_manage_group",
       "cli": "group manage",
-      "listed": true,
+      "listed": false,
       "group": 11,
       "description": "Runs a group's invite links, join requests, members and settings, or asks the person to close it. Use this when the person runs a group.",
       "input": {

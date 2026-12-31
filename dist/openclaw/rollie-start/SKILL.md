@@ -46,7 +46,7 @@ do next. A paper portfolio is labelled simulated, and a replay is labelled a rep
 
 ## With OpenClaw
 
-- The tools are Rollie's MCP server at `https://heyrollie.com/mcp/direct`, or the same calls as commands: `npx heyrollie@0.1.0 --help`. That
+- The tools are Rollie's MCP server at `https://heyrollie.com/mcp/direct`, or the same calls as commands: `npx heyrollie@0.2.0 --help`. That
   command names its version, and its source is at https://github.com/heyrollie/rollie under `cli/`.
 - The person sets a Rollie key as `ROLLIE_KEY` in OpenClaw's own credential setting. The command reads it from there and
   sends it to heyrollie.com only. It is not needed in a chat, and no skill here uses a private key.

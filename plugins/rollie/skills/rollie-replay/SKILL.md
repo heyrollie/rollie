@@ -1,13 +1,13 @@
 ---
 name: "rollie-replay"
-description: "Use when the person asks how forecasts, a mix or a portfolio would have done on Rollie, or how two portfolios compare (\"how would these forecasts have done on Rollie?\", \"would fading him have worked on Rollie?\", \"my Rollie portfolio from December, since then\", \"who thinks like me on Rollie?\", \"what made or lost it in my Rollie portfolio?\"). Covers replaying forecasts and mixes, replaying from a past date, comparing up to four lines, comparing two portfolios, position sizes and each market's part of a return. Not for a portfolio's own record (rollie-portfolios) or making the mix (rollie-blend)."
+description: "Use when the person wants to research how forecasts, a mix or a portfolio would have done on Rollie, or how two portfolios compare (\"how would these forecasts have done on Rollie?\", \"would fading him have worked on Rollie?\", \"my Rollie portfolio from December, since then\", \"who thinks like me on Rollie?\", \"what made or lost it in my Rollie portfolio?\"). Covers replaying forecasts and mixes, replaying from a past date, comparing up to four lines, comparing two portfolios, position sizes and each market's part of a return. Not for a portfolio's own record (rollie-portfolios) or making the mix (rollie-blend)."
 license: "MIT"
 compatibility: "Needs Rollie's MCP server, signed in to the person's Rollie account."
 ---
 
 # Quick answers from Rollie's replay
 
-This connector places no orders and cannot move money or take a portfolio live. On a live portfolio it suggests, and the person confirms in Rollie. A paper portfolio is simulated.
+Rollie here is a research and paper trading tool: it sizes a portfolio from your own forecasts, replays it over past markets and runs it on paper. It cannot place an order, move money or connect an account, and it changes nothing that holds real money.
 
 A replay runs a set of forecasts over past market data and answers in seconds. A forecast rates one market, from −10
 very bearish to +10 very bullish, 0 none.
@@ -26,7 +26,7 @@ very bearish to +10 very bullish, 0 none.
 
 ## Gotchas
 
-- Four labels, never mixed: `record` is what a live portfolio did, `paper` a simulated portfolio from the day it started,
+- Four labels, never mixed: `record` is what a portfolio did outside paper, `paper` a simulated portfolio from the day it started,
   `replay` forecasts run over past market data, `read` forecasts observed from what an account said publicly.
 - A replay uses forecasts chosen today, so the person already knows how those markets moved. A replay with `since` is
   the one that starts from forecasts fixed on a past date.
